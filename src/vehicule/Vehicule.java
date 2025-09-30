@@ -1,12 +1,20 @@
 package vehicule;
+
+import vehicule.accessory.Accessory;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Random;
 
 /**
  * Represents a basic vehicle with attributes such as price, 
- * broken state, theft status, and durability before breaking down.
+ * broken state, theft status, durability before breaking down, 
+ * and a list of accessories.
  */
 public class Vehicule {
-    
+
+    /** List of accessories associated with the vehicle. */
+    protected List<Accessory> accessories;
+
     /** The price of the vehicle. */
     protected int price;
 
@@ -21,15 +29,34 @@ public class Vehicule {
 
     /**
      * Constructor of Vehicule.
-     * Initializes the price to 10, hs and steal to false,
-     * and sets a random number between 1 and 20 for nbBeforeHs.
+     * Initializes the list of accessories, sets the price to 10, 
+     * sets hs and steal to false, and assigns a random number 
+     * between 1 and 20 to nbBeforeHs.
+     *
+     * @param accessories the list of accessories to associate with this vehicle
      */
-    public Vehicule(/* accessories */) {
-        // this.accessories = accessories;
+    public Vehicule(List<Accessory> accessories) {
+        this.accessories = accessories;
         this.price = 10;
         this.hs = false;
         this.steal = false;
         this.nbBeforeHs = (int) (Math.random() * 20) + 1;
+    }
+
+    /**
+     * Returns the list of accessories.
+     * @return the list of accessories
+     */
+    public List<Accessory> getAccessories() {
+        return this.accessories;
+    }
+
+    /**
+     * Sets a new list of accessories for the vehicle.
+     * @param newAccessories the new list of accessories to set
+     */
+    public void setAccessory(List<Accessory> newAccessories) {
+        this.accessories = newAccessories;
     }
 
     /**
@@ -50,7 +77,7 @@ public class Vehicule {
 
     /**
      * Returns true if the vehicle is broken.
-     * @return the broken state
+     * @return true if the vehicle is out of service
      */
     public boolean getHs() {
         return this.hs;
@@ -66,7 +93,7 @@ public class Vehicule {
 
     /**
      * Returns true if the vehicle has been stolen.
-     * @return the theft state
+     * @return true if the vehicle is stolen
      */
     public boolean getSteal() {
         return this.steal;
@@ -96,10 +123,11 @@ public class Vehicule {
         this.nbBeforeHs = newNbBeforeHs;
     }
 
-
-    /* public User
-
-
-    */
-
+    /**
+     * Adds a new accessory to the vehicle.
+     * @param accessory the accessory to add
+     */
+    public void addAccessory(Accessory accessory) {
+        this.accessories.add(accessory);
+    }
 }
