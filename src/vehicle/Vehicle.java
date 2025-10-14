@@ -1,6 +1,6 @@
 package vehicle;
 
-import vehicle.accessory.Accessory;
+import vehicle.state;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
@@ -12,17 +12,11 @@ import java.util.Random;
  */
 public class Vehicle {
 
-    /** List of accessories associated with the vehicle. */
-    protected List<Accessory> accessories;
-
     /** The price of the vehicle. */
     protected int price;
 
-    /** True if the vehicle is broken (out of service). */
-    protected boolean hs;
-
-    /** True if the vehicle has been stolen. */
-    protected boolean steal;
+    /** State of the Vehicle */
+    protected VehicleState state;
 
     /** Number of uses remaining before the vehicle breaks down. */
     protected int nbBeforeHs; 
@@ -37,8 +31,7 @@ public class Vehicle {
      */
     public Vehicle() {
         this.price = 10;
-        this.hs = false;
-        this.steal = false;
+        this.state = new AvailableVehicle();
         this.nbBeforeHs = (int) (Math.random() * 20) + 1;
     }
 
@@ -59,35 +52,19 @@ public class Vehicle {
     }
 
     /**
-     * Returns true if the vehicle is broken.
-     * @return true if the vehicle is out of service
+     * Get the state of this vehicle
+     * @return the state of this Vehicle
      */
-    public boolean getHs() {
-        return this.hs;
+    public VehicleState getState() {
+        return this.state
     }
 
     /**
-     * Sets the broken state of the vehicle.
-     * @param isHs true if the vehicle is broken
+     * Change the state of this vehicle with the new given state
+     * @param newState - the given state
      */
-    public void setHs(boolean isHs) {
-        this.hs = isHs;
-    }
-
-    /**
-     * Returns true if the vehicle has been stolen.
-     * @return true if the vehicle is stolen
-     */
-    public boolean getSteal() {
-        return this.steal;
-    }
-
-    /**
-     * Sets the theft state of the vehicle.
-     * @param stolean true if the vehicle is stolen
-     */
-    public void setSteal(boolean stolean) {
-        this.steal = stolean;
+    public void changeState(VehicleState newState) {
+        this.state = newState;
     }
     
     /**
