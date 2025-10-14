@@ -1,0 +1,5 @@
+#ignore all classe file
+.class
+
+#ignore class repository
+classes/*
