@@ -5,3 +5,18 @@ Puis il y a un prix de location pour les utilisateurs ( assez faible par rapport
 
 - Evenement Promotion, gilet jaune,ect 
 - Jeux concours, client gold
+
+
+
+
+
+
+
+
+
+
+
+14/10 : 
+Transformer accessory en decorateur 
+changer la classe vehicule en conséquences
+Création du singleton CentreDeControle

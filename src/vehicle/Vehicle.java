@@ -1,6 +1,6 @@
-package vehicule;
+package vehicle;
 
-import vehicule.accessory.Accessory;
+import vehicle.accessory.Accessory;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
@@ -10,7 +10,7 @@ import java.util.Random;
  * broken state, theft status, durability before breaking down, 
  * and a list of accessories.
  */
-public class Vehicule {
+public class Vehicle {
 
     /** List of accessories associated with the vehicle. */
     protected List<Accessory> accessories;
@@ -28,35 +28,18 @@ public class Vehicule {
     protected int nbBeforeHs; 
 
     /**
-     * Constructor of Vehicule.
+     * Constructor of Vehicle.
      * Initializes the list of accessories, sets the price to 10, 
      * sets hs and steal to false, and assigns a random number 
      * between 1 and 20 to nbBeforeHs.
      *
      * @param accessories the list of accessories to associate with this vehicle
      */
-    public Vehicule(List<Accessory> accessories) {
-        this.accessories = accessories;
+    public Vehicle() {
         this.price = 10;
         this.hs = false;
         this.steal = false;
         this.nbBeforeHs = (int) (Math.random() * 20) + 1;
-    }
-
-    /**
-     * Returns the list of accessories.
-     * @return the list of accessories
-     */
-    public List<Accessory> getAccessories() {
-        return this.accessories;
-    }
-
-    /**
-     * Sets a new list of accessories for the vehicle.
-     * @param newAccessories the new list of accessories to set
-     */
-    public void setAccessory(List<Accessory> newAccessories) {
-        this.accessories = newAccessories;
     }
 
     /**
@@ -123,11 +106,5 @@ public class Vehicule {
         this.nbBeforeHs = newNbBeforeHs;
     }
 
-    /**
-     * Adds a new accessory to the vehicle.
-     * @param accessory the accessory to add
-     */
-    public void addAccessory(Accessory accessory) {
-        this.accessories.add(accessory);
-    }
+
 }
