@@ -1,44 +1,62 @@
 package station;
+
 import vehicle.*;
+import user.*;
 
 /**
- * Class for Spot objects
+ * Represents a single spot in a station — may hold one Vehicle or be empty.
  */
 public class Spot {
-    
-    /** The Vehicle set on the Spot */
+
+    /** The vehicle currently parked on this spot (null if empty) */
     private Vehicle vehicle;
 
-    /**
-     * Build a Spot object
-     */
+    /** Build an empty Spot */
     public Spot() {
         this.vehicle = null;
     }
 
-    /**
-     * Get the vehicule setted on the Spot
-     * @return the Vehicle setted on the Spot
-     */
+    /** Get the vehicle on this spot */
     public Vehicle getVehicle() {
         return this.vehicle;
     }
 
-    /**
-     * Get if the Spot is free or not
-     * A spot is free when there's no Vehicle set on it
-     * @return true if the Spot is free, else false
-     */
+    /** Check whether the spot is free */
     public boolean isFree() {
-        return this.getVehicle() == null;
+        return this.vehicle == null;
     }
 
-    /**
-     * Make the given User rent the Vehicle setted on the Spot
-     * @param user - the user who want to rent the Vehicle
-     */
-    public void rent(User user){
-        this.vehicle.rented(user);
-        
+    /** Place a vehicle on this spot */
+    public void park(Vehicle vehicle) {
+        if (!isFree()) {
+            throw new IllegalStateException("This spot is already occupied!");
+        }
+        this.vehicle = vehicle;
+    }
+
+    /** Remove and return the vehicle from this spot */
+    public Vehicle remove() {
+        if (isFree()) {
+            throw new IllegalStateException("This spot is already empty!");
+        }
+        Vehicle v = this.vehicle;
+        this.vehicle = null;
+        return v;
+    }
+
+    /** Make the given user rent the vehicle set on the spot */
+    public void rent(User user) {
+        if (isFree()) {
+            System.out.println("No vehicle available on this spot!");
+            return;
+        }
+        this.vehicle.rent(user);
+        this.vehicle = null; // remove from spot
+        // TODO: notify station or control center
+    }
+
+    @Override
+    public String toString() {
+        return isFree() ? "Spot[empty]" : "Spot[" + vehicle.toString() + "]";
     }
 }

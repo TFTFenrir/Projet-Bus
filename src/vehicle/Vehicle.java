@@ -1,5 +1,5 @@
 package vehicle;
-
+import user.User;
 import vehicle.accessory.Accessory;
 import java.util.List;
 import java.util.ArrayList;
@@ -10,7 +10,7 @@ import java.util.Random;
  * broken state, theft status, durability before breaking down, 
  * and a list of accessories.
  */
-public class Vehicle {
+public abstract class Vehicle {
 
     /** List of accessories associated with the vehicle. */
     protected List<Accessory> accessories;
@@ -18,12 +18,13 @@ public class Vehicle {
     /** The price of the vehicle. */
     protected int price;
 
-    /** True if the vehicle is broken (out of service). */
+
+    /* True if the vehicle is broken (out of service). */
     protected boolean hs;
 
-    /** True if the vehicle has been stolen. */
+    /* True if the vehicle has been stolen. */
     protected boolean steal;
-
+  
     /** Number of uses remaining before the vehicle breaks down. */
     protected int nbBeforeHs; 
 
@@ -106,5 +107,13 @@ public class Vehicle {
         this.nbBeforeHs = newNbBeforeHs;
     }
 
+
+    /*
+     * 
+     */
+    public void rent(User user){
+        user.rentAVehicle(this);
+        
+    }
 
 }

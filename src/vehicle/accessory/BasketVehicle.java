@@ -1,4 +1,5 @@
 package vehicle.accessory;
+import vehicle.*;
 
 /**
  * class for the decorator BasketVehicle object
