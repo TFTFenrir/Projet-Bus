@@ -3,7 +3,7 @@ package vehicle;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
-import vehicle.state.AvailableVehicle;
+import vehicle.state.*;
 
 public abstract class VehicleTest {
 
@@ -32,5 +32,49 @@ public abstract class VehicleTest {
         assertTrue(this.vehicle.getState() instanceof AvailableVehicle);
     }
 
+    @Test 
+    public void changeStateCorrectlyChangeTheStateOfAVehicle() {
+        assertTrue(this.vehicle.getState() instanceof AvailableVehicle);
+        this.vehicle.changeState(new BrokenVehicle());
+        assertFalse(this.vehicle.getState() instanceof AvailableVehicle);
+        assertTrue(this.vehicle.getState() instanceof BrokenVehicle);
+    }
 
+    public void rentIsOkayIfItIsAvailable() {
+        VehicleState stateBefore = this.vehicle.getState();
+        this.vehicle.rent();
+        VehicleState stateAfter = this.vehicle.getState();
+        assertTrue(stateBefore instanceof AvailableVehicle);
+        assertTrue(stateAfter instanceof LocatedVehicle);
+    }
+
+    public void rentThrowExceptionIfLocatedVehicle() {
+        this.vehicle.setState(new LocatedVehicle());
+        VehicleState stateBefore = this.vehicle.getState();
+        assertTrue(stateBefore instanceof LocatedVehicle);
+        assertThrows(AlreadyLocatedVehicleException.class, () -> {this.vehicle.rent();});
+    }
+
+    public void rentThrowExceptionIfBrokenVehicle() {
+        this.vehicle.setState(new BrokenVehicle());
+        VehicleState stateBefore = this.vehicle.getState();
+        assertTrue(stateBefore instanceof BrokenVehicle);
+        assertThrows(BrokenVehicleException.class, () -> {this.vehicle.rent();});
+    }
+
+    public void rentThrowExceptionIfStolenVehicle() {
+        this.vehicle.setState(new StolenVehicle());
+        VehicleState stateBefore = this.vehicle.getState();
+        assertTrue(stateBefore instanceof StolenVehicle);
+        assertThrows(StolenVehicleException.class, () -> {this.vehicle.rent();});
+    }
+
+    public void depositIsOkayIfItIsALocatedVehicle() {
+        this.vehicle.setState(new LocatedVehicle());
+        VehicleState stateBefore = this.vehicle.getState();
+        this.vehicle.deposit();
+        VehicleState stateAfter = this.vehicle.getState();
+        assertTrue(stateBefore instanceof LocatedVehicle);
+        assertTrue(stateAfter instanceof AvailableVehicle);
+    }
 }
