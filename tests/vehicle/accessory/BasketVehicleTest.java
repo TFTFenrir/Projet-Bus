@@ -1,8 +1,7 @@
-package vehicle;
+package vehicle.accessory;
 import org.junit.jupiter.api.*;
 import vehicle.VehicleTest;
 import vehicle.*;
-import vehicle.accessory.*;
 
 public class BasketVehicleTest extends VehicleTest{
     
