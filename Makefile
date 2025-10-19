@@ -15,4 +15,5 @@ vehicle :
 
 test :
 	javac -classpath junit-console.jar:classes tests/vehicle/*.java 
+	javac -classpath junit-console.jar:classes tests/vehicle/accessory/*.java
 	java -jar junit-console.jar -classpath tests:classes -scan-classpath 
