@@ -23,8 +23,14 @@ public class LocatedVehicle implements VehicleState {
      * @see VehicleState.deposit()
      */
     public void deposit(Vehicle vehicle){
-        vehicle.changeState(new AvailableVehicle());
-        /* Implémenter le code nécessaire pour casser le véhicule si l'attribut nbBeforeHs du vehicule est tombé à 0 */
+        int nbBeforeHs = vehicle.getNbBeforeHs();
+        int newNbBeforeHs = nbBeforeHs - 1;
+        vehicle.setNbBeforeHs(newNbBeforeHs);
+        if (newNbBeforeHs != 0) {
+            vehicle.changeState(new AvailableVehicle());
+        } else {
+            vehicle.changeState(new BrokenVehicle());
+        }
     }
 
     /**

@@ -34,5 +34,6 @@ public class BrokenVehicle implements VehicleState {
      */
     public void repair(Vehicle vehicle){
         vehicle.changeState(new AvailableVehicle());
+        vehicle.generateNbBeforeHs();
     }
 }

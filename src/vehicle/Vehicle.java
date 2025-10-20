@@ -33,7 +33,8 @@ public abstract class Vehicle {
     public Vehicle() {
         this.price = 10;
         this.state = new AvailableVehicle();
-        this.nbBeforeHs = (int) (Math.random() * 20) + 1;
+        this.nbBeforeHs = 0;
+        this.generateNbBeforeHs();
     }
 
     /**
@@ -82,6 +83,13 @@ public abstract class Vehicle {
      */
     public void setNbBeforeHs(int newNbBeforeHs) {
         this.nbBeforeHs = newNbBeforeHs;
+    }
+
+    /**
+     * Generate a new nbBeforeHs for the vehicle
+     */
+    public void generateNbBeforeHs() {
+        this.nbBeforeHs = (int) (Math.random() * 20) + 1;
     }
 
 
