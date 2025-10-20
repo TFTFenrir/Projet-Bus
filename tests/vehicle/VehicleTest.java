@@ -78,10 +78,18 @@ public abstract class VehicleTest {
     public void depositIsOkayIfItIsALocatedVehicle() throws VehicleStateException {
         this.vehicle.changeState(new LocatedVehicle());
         VehicleState stateBefore = this.vehicle.getState();
+        int nbBeforeHsBefore = this.vehicle.getNbBeforeHs();
         this.vehicle.deposit();
         VehicleState stateAfter = this.vehicle.getState();
+        int nbBeforeHsAfter = this.vehicle.getNbBeforeHs();
+        assertEquals(nbBeforeHsAfter, nbBeforeHsBefore - 1);
         assertTrue(stateBefore instanceof LocatedVehicle);
-        assertTrue(stateAfter instanceof AvailableVehicle);
+        if (nbBeforeHsAfter != 0) {
+            assertTrue(stateAfter instanceof AvailableVehicle);
+        } else {
+            assertTrue(stateAfter instanceof BrokenVehicle);
+            assertEquals(0,nbBeforeHsAfter);
+        }
     } 
 
     @Test
@@ -110,11 +118,16 @@ public abstract class VehicleTest {
     @Test
     public void repairIsOkayIfItIsABrokenVehicle() throws VehicleStateException{
         this.vehicle.changeState(new BrokenVehicle());
+        this.vehicle.setNbBeforeHs(0);
         VehicleState stateBefore = this.vehicle.getState();
+        int nbBeforeHsBefore = this.vehicle.getNbBeforeHs();
         this.vehicle.repair();
         VehicleState stateAfter = this.vehicle.getState();
+        int nbBeforeHsAfter = this.vehicle.getNbBeforeHs();
         assertTrue(stateBefore instanceof BrokenVehicle);
         assertTrue(stateAfter instanceof AvailableVehicle);
+        assertEquals(nbBeforeHsBefore,0);
+        assertFalse(nbBeforeHsAfter==0);
     } 
 
     @Test
