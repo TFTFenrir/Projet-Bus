@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
 import vehicle.state.*;
+import exception.*;
 
 public abstract class VehicleTest {
 
@@ -40,7 +41,8 @@ public abstract class VehicleTest {
         assertTrue(this.vehicle.getState() instanceof BrokenVehicle);
     }
 
-    public void rentIsOkayIfItIsAvailableVehicle() {
+    @Test
+    public void rentIsOkayIfItIsAvailableVehicle() throws VehicleStateException{
         VehicleState stateBefore = this.vehicle.getState();
         this.vehicle.rent();
         VehicleState stateAfter = this.vehicle.getState();
@@ -48,29 +50,33 @@ public abstract class VehicleTest {
         assertTrue(stateAfter instanceof LocatedVehicle);
     }
 
+    @Test
     public void rentThrowExceptionIfLocatedVehicle() {
-        this.vehicle.setState(new LocatedVehicle());
+        this.vehicle.changeState(new LocatedVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof LocatedVehicle);
         assertThrows(LocatedVehicleException.class, () -> {this.vehicle.rent();});
     }
 
+    @Test
     public void rentThrowExceptionIfBrokenVehicle() {
-        this.vehicle.setState(new BrokenVehicle());
+        this.vehicle.changeState(new BrokenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof BrokenVehicle);
         assertThrows(BrokenVehicleException.class, () -> {this.vehicle.rent();});
     }
 
+    @Test
     public void rentThrowExceptionIfStolenVehicle() {
-        this.vehicle.setState(new StolenVehicle());
+        this.vehicle.changeState(new StolenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof StolenVehicle);
         assertThrows(StolenVehicleException.class, () -> {this.vehicle.rent();});
     }
 
-    public void depositIsOkayIfItIsALocatedVehicle() {
-        this.vehicle.setState(new LocatedVehicle());
+    @Test
+    public void depositIsOkayIfItIsALocatedVehicle() throws VehicleStateException {
+        this.vehicle.changeState(new LocatedVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         this.vehicle.deposit();
         VehicleState stateAfter = this.vehicle.getState();
@@ -78,53 +84,60 @@ public abstract class VehicleTest {
         assertTrue(stateAfter instanceof AvailableVehicle);
     } 
 
+    @Test
     public void depositThrowExceptionIfAvailableVehicle() {
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof AvailableVehicle);
-        assertThrows(AvailableVehicleException.class, () -> {this.vehicle.deposit()});
+        assertThrows(AvailableVehicleException.class, () -> {this.vehicle.deposit();});
     }
 
+    @Test
     public void depositThrowExceptionIfBrokenVehicle() {
-        this.vehicle.setState(new BrokenVehicle());
+        this.vehicle.changeState(new BrokenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof BrokenVehicle);
-        assertThrows(BrokenVehicleException.class, () -> {this.vehicle.deposit()});
+        assertThrows(BrokenVehicleException.class, () -> {this.vehicle.deposit();});
     }
 
+    @Test
     public void depositThrowExceptionIfStolenVehicle() {
-        this.vehicle.setState(new StolenVehicle());
+        this.vehicle.changeState(new StolenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof StolenVehicle);
-        assertThrows(StolenVehicleException.class, () -> {this.vehicle.deposit()});
+        assertThrows(StolenVehicleException.class, () -> {this.vehicle.deposit();});
     }
 
-    public void repairIsOkayIfItIsABrokenVehicle() {
-        this.vehicle.setState(new BrokenVehicle());
+    @Test
+    public void repairIsOkayIfItIsABrokenVehicle() throws VehicleStateException{
+        this.vehicle.changeState(new BrokenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
-        this.vehicle.deposit();
+        this.vehicle.repair();
         VehicleState stateAfter = this.vehicle.getState();
         assertTrue(stateBefore instanceof BrokenVehicle);
         assertTrue(stateAfter instanceof AvailableVehicle);
     } 
 
+    @Test
     public void repairThrowExceptionIfAvailableVehicle() {
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof AvailableVehicle);
-        assertThrows(AvailableVehicleException.class, () -> {this.vehicle.repair()});
+        assertThrows(AvailableVehicleException.class, () -> {this.vehicle.repair();});
     }
 
+    @Test
     public void repairThrowExceptionIfLocatedVehicle() {
-        this.vehicle.setState(new LocatedVehicle());
+        this.vehicle.changeState(new LocatedVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof LocatedVehicle);
-        assertThrows(LocatedVehicleException.class, () -> {this.vehicle.repair()});
+        assertThrows(LocatedVehicleException.class, () -> {this.vehicle.repair();});
     }
 
+    @Test
     public void repairThrowExceptionIfStolenVehicle() {
-        this.vehicle.setState(new StolenVehicle());
+        this.vehicle.changeState(new StolenVehicle());
         VehicleState stateBefore = this.vehicle.getState();
         assertTrue(stateBefore instanceof StolenVehicle);
-        assertThrows(StolenVehicleException.class, () -> {this.vehicle.repair()});
+        assertThrows(StolenVehicleException.class, () -> {this.vehicle.repair();});
     }
     
 }
