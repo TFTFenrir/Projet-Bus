@@ -1,6 +1,6 @@
 package vehicle;
 import user.User;
-import vehicle.accessory.Accessory;
+import vehicle.state.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
@@ -15,12 +15,8 @@ public abstract class Vehicle {
     /** The price of the vehicle. */
     protected int price;
 
-
-    /* True if the vehicle is broken (out of service). */
-    protected boolean hs;
-
-    /* True if the vehicle has been stolen. */
-    protected boolean steal;
+    /** The actual state of the vehicle */
+    protected VehicleState state;
   
     /** Number of uses remaining before the vehicle breaks down. */
     protected int nbBeforeHs; 
@@ -35,7 +31,7 @@ public abstract class Vehicle {
      */
     public Vehicle() {
         this.price = 10;
-        this.state = new AvailableVehicle();
+        this.state = AvailableVehicle;
         this.nbBeforeHs = (int) (Math.random() * 20) + 1;
     }
 
@@ -60,7 +56,7 @@ public abstract class Vehicle {
      * @return the state of this Vehicle
      */
     public VehicleState getState() {
-        return this.state
+        return this.state;
     }
 
     /**
@@ -88,12 +84,42 @@ public abstract class Vehicle {
     }
 
 
-    /*
-     * 
+    /** 
+     * Rent the vehicle
+     * This method work and change the vehicle's state only if the actual vehicle's state is good to be rent
+     * Otherwise it throw an Exception
      */
-    public void rent(User user){
-        user.rentAVehicle(this);
-        
+    public void rent(){
+        try {
+            this.state.rent(this);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
     }
 
+    /** 
+     * Deposit the vehicle
+     * This method work and change the vehicle's state only if the actual vehicle's state is good to be deposit
+     * Otherwise it throw an Exception
+     */
+    public void deposit(){
+        try {
+            this.state.deposit(this);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
+    /** 
+     * Repair the vehicle
+     * This method work and change the vehicle's state only if the actual vehicle's state is good to be repair
+     * Otherwise it throw an Exception
+     */
+    public void repair(){
+        try {
+            this.state.repair(this);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
 }
