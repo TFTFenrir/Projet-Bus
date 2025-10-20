@@ -4,6 +4,7 @@ import vehicle.state.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Random;
+import exception.VehicleStateException;
 
 /**
  * Represents a basic vehicle with attributes such as price, 
@@ -31,7 +32,7 @@ public abstract class Vehicle {
      */
     public Vehicle() {
         this.price = 10;
-        this.state = AvailableVehicle;
+        this.state = new AvailableVehicle();
         this.nbBeforeHs = (int) (Math.random() * 20) + 1;
     }
 
@@ -89,12 +90,8 @@ public abstract class Vehicle {
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be rent
      * Otherwise it throw an Exception
      */
-    public void rent(){
-        try {
-            this.state.rent(this);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-        }
+    public void rent() throws VehicleStateException{
+        this.state.rent(this);
     }
 
     /** 
@@ -102,12 +99,8 @@ public abstract class Vehicle {
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be deposit
      * Otherwise it throw an Exception
      */
-    public void deposit(){
-        try {
-            this.state.deposit(this);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-        }
+    public void deposit() throws VehicleStateException{
+        this.state.deposit(this);
     }
 
     /** 
@@ -115,11 +108,7 @@ public abstract class Vehicle {
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be repair
      * Otherwise it throw an Exception
      */
-    public void repair(){
-        try {
-            this.state.repair(this);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-        }
+    public void repair() throws VehicleStateException{
+        this.state.repair(this);
     }
 }
