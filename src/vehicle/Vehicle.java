@@ -31,7 +31,7 @@ public abstract class Vehicle {
      * @param accessories the list of accessories to associate with this vehicle
      */
     public Vehicle() {
-        this.price = 10;
+        this.price = 0;
         this.state = new AvailableVehicle();
         this.nbBeforeHs = 0;
         this.generateNbBeforeHs();
@@ -89,7 +89,8 @@ public abstract class Vehicle {
      * Generate a new nbBeforeHs for the vehicle
      */
     public void generateNbBeforeHs() {
-        this.nbBeforeHs = (int) (Math.random() * 20) + 1;
+        int newNbBeforeHs = (int) (Math.random() * 20) + 1;
+        setNbBeforeHs(newNbBeforeHs);
     }
 
 

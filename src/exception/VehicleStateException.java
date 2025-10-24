@@ -2,7 +2,7 @@ package exception;
 /**
  * class for VehicleState Exception
  */
-public class VehicleStateException extends Exception {
+public abstract class VehicleStateException extends Exception {
     /**
      * Build a VehicleStateException object
      */
