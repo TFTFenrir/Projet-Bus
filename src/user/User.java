@@ -10,12 +10,18 @@ public class User {
     /**
      * The starting amount of money every user begins with.
      */
-    public static Integer STARTMONEY = 300;
+    public static float STARTMONEY = 300;
     
     /**
      * The amount of money currently owned by the user.
      */
-    protected Integer money;
+    protected float money;
+
+    /** Number of vehicles rented by the user */
+    protected int nbRented;
+
+    /** Reduction earned by the user */
+    protected float reduction;
     
     /**
      * The name of the user.
@@ -30,6 +36,8 @@ public class User {
      */
     public User(String name) {
         this.money = STARTMONEY;
+        this.nbRented = 0;
+        this.reduction = 0;
         this.name = name;
     }
 
@@ -38,7 +46,7 @@ public class User {
      * 
      * @return the user's current money
      */
-    public Integer getMoney() {
+    public float getMoney() {
         return this.money;
     }
 
@@ -49,6 +57,24 @@ public class User {
      */
     public String getName() {
         return this.name;
+    }
+
+    /**
+     * Returns the number of rented vehicle by the user
+     * 
+     * @return the number of rented vehicles
+     */
+    public int getNbRented() {
+        return this.nbRented;
+    }
+
+    /**
+     * Set the number of rented Vehicle by the user
+     * 
+     * @param number - number of rented vehicle
+     */
+    public void setNbRented(int number) {
+        this.nbRented = number;
     }
 
     /**
