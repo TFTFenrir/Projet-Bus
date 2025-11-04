@@ -36,4 +36,13 @@ public class AvailableVehicle implements VehicleState {
     public void repair(Vehicle vehicle) throws AvailableVehicleException{
         throw new AvailableVehicleException("This vehicle is available and doesn't need to be repaired !");
     }
+
+    /**
+     * steal the given Vehicle
+     * @param vehicle - the given Vehicle
+     * @see VehicleState.steal()
+     */
+    public void steal(Vehicle vehicle) {
+        vehicle.changeState(new StolenVehicle());
+    }
 }

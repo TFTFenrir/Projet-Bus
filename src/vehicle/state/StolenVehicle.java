@@ -36,4 +36,14 @@ public class StolenVehicle implements VehicleState {
     public void repair(Vehicle vehicle) throws StolenVehicleException{
         throw new StolenVehicleException("This vehicle is Stolen and cannot be repaired !");
     }
+
+    /**
+     * steal the given Vehicle
+     * @param vehicle - the given Vehicle
+     * @exception StolenVehicleException - a stolen vehicle cannot be steal
+     * @see VehicleState.steal()
+     */
+    public void steal(Vehicle vehicle) throws StolenVehicleException{
+        throw new StolenVehicleException("This vehicle is already stolen and can't be steal !");
+    }
 }

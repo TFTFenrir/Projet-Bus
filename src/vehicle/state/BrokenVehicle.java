@@ -24,7 +24,7 @@ public class BrokenVehicle implements VehicleState {
      * @see VehicleState.deposit()
      */
     public void deposit(Vehicle vehicle) throws BrokenVehicleException{
-        throw new BrokenVehicleException("This vehicle is broken and can't be deposit");
+        throw new BrokenVehicleException("This vehicle is broken and can't be deposit !");
     }
 
     /**
@@ -35,5 +35,15 @@ public class BrokenVehicle implements VehicleState {
     public void repair(Vehicle vehicle){
         vehicle.changeState(new AvailableVehicle());
         vehicle.generateNbBeforeHs();
+    }
+
+    /**
+     * steal the given Vehicle
+     * @param vehicle - the given Vehicle
+     * @exception BrokenVehicleException - a broken vehicle cannot be steal
+     * @see VehicleState.steal()
+     */
+    public void steal(Vehicle vehicle) throws BrokenVehicleException{
+        throw new BrokenVehicleException("This vehicle is broken and can't be steal !");
     }
 }
