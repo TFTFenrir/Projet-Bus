@@ -2,14 +2,17 @@ package user;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
+import vehicle.*;
+import exception.VehicleStateException;
+import exception.NotEnoughMoneyException;
 
 public abstract class UserTest {
 
     protected User user;
 
-    protected float money;
+    protected double money;
 
-    protected float reduction;
+    protected double reduction;
 
     protected abstract User createUser();
 
@@ -23,6 +26,15 @@ public abstract class UserTest {
     @Test 
     public void getMoneyIsOkay() {
         assertEquals(this.user.getMoney(), this.money);
+    }
+
+    @Test
+    public void setMoneyIsCorrect() {
+        double moneyBefore = this.user.getMoney();
+        double added = 55;
+        this.user.setMoney(moneyBefore+added);
+        double moneyAfter = this.user.getMoney();
+        assertEquals(moneyAfter,moneyBefore+added);
     }
 
     @Test
@@ -40,16 +52,30 @@ public abstract class UserTest {
     }
 
     @Test 
-    public void rentAVehicleIsOkayIfEnoughMoney() {
-        float moneyBefore = this.user.getMoney();
+    public void rentAVehicleIsOkayIfEnoughMoney() throws NotEnoughMoneyException{
+        double moneyBefore = this.user.getMoney();
         int nbBefore = this.user.getNbRented();
         Vehicle bike = new Bike();
-        float paiedPrice = bike.getPrice() - (bike.getPrice() * this.reduction);
+        double paiedPrice = bike.getPrice() - (bike.getPrice() * this.reduction);
         this.user.rentAVehicle(bike);
-        float moneyAfter = this.user.getMoney();
+        double moneyAfter = this.user.getMoney();
         int nbAfter = this.user.getNbRented();
         assertEquals(moneyAfter, moneyBefore - paiedPrice);
-        assertEquals(nbAfter, nbBefore + 1)
+        assertEquals(nbAfter, nbBefore + 1);
+    }
+
+    @Test 
+    public void rentAVehicleThrowExceptionIfNotEnoughMoney() {
+        Vehicle bike = new Bike();
+        int bikePrice = bike.getPrice();
+        this.user.setMoney(bikePrice - 5);
+        double moneyBefore = this.user.getMoney();
+        int nbBefore = this.user.getNbRented();
+        assertThrows(NotEnoughMoneyException.class, () -> {this.user.rentAVehicle(bike);});
+        double moneyAfter = this.user.getMoney();
+        int nbAfter = this.user.getNbRented();
+        assertEquals(moneyAfter,moneyBefore);
+        assertEquals(nbAfter,nbBefore);
     }
 
 
