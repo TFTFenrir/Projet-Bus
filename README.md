@@ -40,3 +40,11 @@ Modification du précédent UML et début d'écriture du code
 * Vérification que les tests écrits précédemments sont corrects (Test -> **OK**)
 * Début d'écriture des classes **Spot** et **ControlCenter**
 
+
+
+# Explication des différentes implémentations
+
+## Vehicle
+Nous avons implémenter les Véhicules avec une classe mère abstraite qui défini la grande partie des méthodes nécéssaires. Hériteront ensuite de cette classe les différentes véhicules comme les vélos ou autre.
+Nous avons modélisé les accessoires comme les paniers, les lampes excetera comme des Decorateurs de la classe Vehicle. 
+Pour définir si le vehicule est libre, loué ou autre, nous avons modélisé des états qui répondront aux méthodes importantes de la classe Vehicle de manière différente. Un vehicule aura donc un attribut **state**
