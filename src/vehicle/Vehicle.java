@@ -104,6 +104,15 @@ public abstract class Vehicle {
     }
 
     /** 
+     * Rent the vehicle
+     * This method work and change the vehicle's state only if the actual vehicle's state is good to be rent
+     * Otherwise it throw an Exception
+     */
+    public boolean isRented() {
+        return this.getState() instanceof LocatedVehicle;
+    }
+
+    /** 
      * Deposit the vehicle
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be deposit
      * Otherwise it throw an Exception

@@ -1,17 +1,17 @@
-package controle;
+package control;
 
 import vehicle.Vehicle;
 
-public class ControleCenter {
-    private static ControleCenter instance; 
+public class ControlCenter {
+    private static ControlCenter instance; 
 
     
-    private ControleCenter() {}
+    private ControlCenter() {}
 
    
-    public static ControleCenter getInstance() {
+    public static ControlCenter getInstance() {
         if (instance == null) {
-            instance = new ControleCenter(); 
+            instance = new ControlCenter(); 
         }
         return instance;
     }
