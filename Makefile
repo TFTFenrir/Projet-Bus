@@ -4,7 +4,7 @@ srcp = -sourcepath src
 classpath : 
 	export CLASSPATH="src:classes:test:junit-console.jar"
 
-compil : exception accessory state vehicle
+compil : exception accessory state vehicle station
 
 all : 
 	javac $(srcp) src/*.java -d $(dest)
@@ -21,9 +21,13 @@ state :
 vehicle :
 	javac $(srcp) src/vehicle/*.java -d $(dest)
 
+station : 
+	javac $(srcp) src/station/*.java -d $(dest)
+
 test :
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/*.java 
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/*.java
+	javac -classpath junit-console.jar:classes -d $(dest) tests/station/*.java
 	java -jar junit-console.jar -classpath tests:classes -scan-classpath 
 
 clean :

@@ -3,6 +3,8 @@ package station;
 import vehicle.Vehicle;
 import user.User;
 import control.ControlCenter;
+import exception.TakenSpotException;
+import exception.VehicleStateException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +58,7 @@ public class Station {
     /**
      * Deposit a vehicle in a free spot
      */
-    public void depositVehicle(Vehicle vehicle) {
+    public void depositVehicle(Vehicle vehicle) throws  TakenSpotException {
         for (Spot spot : spots) {
             if (spot.isFree()) {
                 spot.park(vehicle);
@@ -70,7 +72,7 @@ public class Station {
     /**
      * Rent a vehicle from a random occupied spot for the given user
      */
-    public void rentVehicle(User user) {
+    public void rentVehicle(User user) throws  VehicleStateException {
         List<Spot> occupied = new ArrayList<>();
         for (Spot spot : spots) {
             if (!spot.isFree()) {
@@ -85,7 +87,7 @@ public class Station {
 
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
-        spot.rent(user);
+        //  spot.rent();
         //notifyControlCenter();
     }
 /**

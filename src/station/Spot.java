@@ -2,7 +2,7 @@ package station;
 
 import vehicle.*;
 import user.*;
-
+import exception.*;
 /**
  * Represents a single spot in a station — may hold one Vehicle or be empty.
  */
@@ -27,33 +27,36 @@ public class Spot {
     }
 
     /** Place a vehicle on this spot */
-    public void park(Vehicle vehicle) {
+    public void park(Vehicle vehicle) throws TakenSpotException {
         if (!isFree()) {
-            throw new IllegalStateException("This spot is already occupied!");
+            throw new TakenSpotException("This spot is already occupied!");
         }
         this.vehicle = vehicle;
     }
 
     /** Remove and return the vehicle from this spot */
-    public Vehicle remove() {
+    public Vehicle remove() throws FreeSpotException{
         if (isFree()) {
-            throw new IllegalStateException("This spot is already empty!");
+            throw new FreeSpotException("This spot is already empty!");
         }
         Vehicle v = this.vehicle;
         this.vehicle = null;
         return v;
     }
 
-    /** Make the given user rent the vehicle set on the spot */
-    public void rent(User user) {
+    /** Make the given user rent the vehicle set on the spot 
+     * @throws FreeSpotException 
+     * @throws VehicleStateException */
+    public void rent() throws FreeSpotException, VehicleStateException {
         if (isFree()) {
-            System.out.println("No vehicle available on this spot!");
-            return;
+            throw new FreeSpotException("This spot is already empty!");
         }
-        this.vehicle.rent(user);
+        this.vehicle.rent();
         this.vehicle = null; // remove from spot
         // TODO: notify station or control center
     }
+
+
 
     @Override
     public String toString() {
