@@ -1,31 +1,24 @@
 package user;
 
 import vehicle.Vehicle;
+import exception.VehicleStateException;
+import exception.NotEnoughMoneyException;
 
 /**
  * Represents a user who can rent vehicles and has a certain amount of money.
  */
-public class User {
+public abstract class User {
     
-    /**
-     * The starting amount of money every user begins with.
-     */
-    public static float STARTMONEY = 300;
-    
-    /**
-     * The amount of money currently owned by the user.
-     */
-    protected float money;
+    /** The amount of money currently owned by the user.*/
+    protected double money;
 
     /** Number of vehicles rented by the user */
     protected int nbRented;
 
     /** Reduction earned by the user */
-    protected float reduction;
+    protected double reduction;
     
-    /**
-     * The name of the user.
-     */
+    /** The name of the user */
     protected String name;
     
 
@@ -35,7 +28,7 @@ public class User {
      * @param name the name of the user
      */
     public User(String name) {
-        this.money = STARTMONEY;
+        this.money = 0;
         this.nbRented = 0;
         this.reduction = 0;
         this.name = name;
@@ -46,8 +39,17 @@ public class User {
      * 
      * @return the user's current money
      */
-    public float getMoney() {
+    public double getMoney() {
         return this.money;
+    }
+
+    /**
+     * Set the amount of money earned by the user
+     * 
+     * @param amount - the amount of money
+     */
+    public void setMoney(double amount) {
+        this.money = amount;
     }
 
     /**
@@ -82,7 +84,19 @@ public class User {
      * 
      * @param v the vehicle to rent
      */
-    public void rentAVehicle(Vehicle v) {
-        this.money -= v.getPrice();
+    public void rentAVehicle(Vehicle v) throws NotEnoughMoneyException {
+        int price = v.getPrice();
+        double paiedPrice = price - (price * reduction);
+        if (this.money > paiedPrice) {
+            try {
+                v.rent();
+                this.setMoney(this.money -paiedPrice);
+                this.setNbRented(this.getNbRented() + 1);
+            } catch (VehicleStateException e) {
+                System.err.println(e.getMessage());
+            }
+        } else {
+            throw new NotEnoughMoneyException(this.name + " doesn't have enough money to rent this vehicle !");
+        }
     }
 }
