@@ -42,4 +42,14 @@ public class LocatedVehicle implements VehicleState {
     public void repair(Vehicle vehicle) throws LocatedVehicleException{
         throw new LocatedVehicleException("This vehicle is located and cannot be repaired !");
     }
+
+    /**
+     * steal the given Vehicle
+     * @param vehicle - the given Vehicle
+     * @exception LocatedVehicleException - a located vehicle cannot be steal
+     * @see VehicleState.steal()
+     */
+    public void steal(Vehicle vehicle) throws LocatedVehicleException{
+        throw new LocatedVehicleException("This vehicle is located and can't be steal !");
+    }
 }

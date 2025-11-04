@@ -120,4 +120,13 @@ public abstract class Vehicle {
     public void repair() throws VehicleStateException{
         this.state.repair(this);
     }
+
+    /**
+     * Steal the vehicle 
+     * This method work and change the vehicle's state only if the actual vehicle's state is good to be steal
+     * Otherwise it throw an Exception
+     */
+    public void steal() throws VehicleStateException{
+        this.state.steal(this);
+    }
 }

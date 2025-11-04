@@ -24,4 +24,10 @@ public interface VehicleState {
      * @param vehicle - the given Vehicle
      */
     public void repair(Vehicle vehicle) throws VehicleStateException;
+
+    /**
+     * steal the given Vehicle
+     * @param vehicle - the given Vehicle
+     */
+    public void steal(Vehicle vehicle) throws VehicleStateException; 
 }
