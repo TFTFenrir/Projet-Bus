@@ -41,6 +41,10 @@ public class Station {
         this.controlCenter = cc;
     }
 
+    public List<Spot> getSpots() {
+        return this.spots;
+    }
+
     /**
      * Check if the station has at least one free spot
      */
