@@ -1,7 +1,6 @@
 package control;
 
 import vehicle.Vehicle;
-import java.util.Random;
 import java.util.List;
 import station.Station;
 import control.redistribution.RedistributionStrategy;
