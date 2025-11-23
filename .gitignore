@@ -1,5 +1,8 @@
 #ignore all classe file
-.class
+*.class
 
 #ignore class repository
 classes/*
+
+#ignor vscode repository
+.vscode/*
