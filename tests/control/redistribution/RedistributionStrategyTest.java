@@ -1,19 +1,59 @@
 package control.redistribution;
+import java.util.ArrayList;
 import java.util.List;
+
+import station.Spot;
 import station.Station;
+import vehicle.factory.BikeFactory;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
+import exception.TakenSpotException;
+
 public abstract class RedistributionStrategyTest {
 
     protected RedistributionStrategy redistributionStrategy;
+
+    protected List<Station> stations;
 
     protected abstract RedistributionStrategy createRedistributionStrategy();
 
     @BeforeEach
     public void before() {
         this.redistributionStrategy = createRedistributionStrategy();
+        this.stations = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            stations.add(new Station("("+i+")", 5));
+        }
+        BikeFactory factory = new BikeFactory();
+        Station last = new Station("(3)", 5);
+        for (int i = 0; i < 5; i++) {
+            try {
+                last.depositVehicle(factory.createVehicle());
+            } catch (TakenSpotException e) {
+                System.err.println("Error while init redistr tests");
+            }
+        }
+        this.stations.add(last);
+    }
+
+    @Test
+    public void numberOfOccupiedSpotsIsTheSameBeforeAndAfterRedistribution() {
+        int numberOfOcSpotsBefore = 0;
+        int numberOfOcSpotsAfter = 0;
+        for (Station station : this.stations) {
+            for (Spot spot : station.getSpots()) {
+                numberOfOcSpotsBefore += (spot.isFree())?0:1;
+            }
+        }
+        this.redistributionStrategy.redistribution(this.stations);
+        for (Station station : this.stations) {
+            for (Spot spot : station.getSpots()) {
+                numberOfOcSpotsAfter += (spot.isFree())?0:1;
+            }
+        }
+        assertEquals(numberOfOcSpotsBefore,numberOfOcSpotsAfter);
     }
 
 }
