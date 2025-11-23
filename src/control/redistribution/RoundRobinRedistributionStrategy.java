@@ -1,11 +1,16 @@
 package control.redistribution;
 
+import java.util.ArrayList;
 import java.util.List;
-import station.Station; 
+
+import exception.TakenSpotException;
+import station.Spot;
+import station.Station;
+import vehicle.Vehicle; 
 /**
  * class for Round Robin Redistribution Strategy
  */
-public class RoundRobinRedistributionStrategy implements RedistributionStrategy {
+public class RoundRobinRedistributionStrategy extends RedistributionStrategy {
     
     /**
      * execute the round robin redistribution strategy
@@ -13,6 +18,16 @@ public class RoundRobinRedistributionStrategy implements RedistributionStrategy 
      */
     @Override
     public void redistribution(List<Station> stations) {
-        // TODO
+        List<Vehicle> vehicles = this.getVehiclesList(stations);
+        int index = 0;
+        try {
+            while (!vehicles.isEmpty()) {
+                Station actual = stations.get(index);
+                actual.depositVehicle(vehicles.remove(0)); 
+                index = (index == stations.size() - 1)?0:index+1;
+            }
+        } catch (TakenSpotException e) {
+            System.err.println("Error while redistributing Vehicles !");
+        }
     }
 }

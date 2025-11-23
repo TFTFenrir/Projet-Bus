@@ -5,7 +5,7 @@ import station.Station;
 /**
  * class for Random Redistribution Strategy
  */
-public class RandomRedistributionStrategy implements RedistributionStrategy {
+public class RandomRedistributionStrategy extends RedistributionStrategy {
 
     /**
      * execute the random redistribution strategy
