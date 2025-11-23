@@ -1,9 +1,5 @@
 package vehicle;
-import user.User;
 import vehicle.state.*;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Random;
 import exception.VehicleStateException;
 
 /**
@@ -27,8 +23,6 @@ public abstract class Vehicle {
      * Initializes the list of accessories, sets the price to 10, 
      * sets hs and steal to false, and assigns a random number 
      * between 1 and 20 to nbBeforeHs.
-     *
-     * @param accessories the list of accessories to associate with this vehicle
      */
     public Vehicle() {
         this.price = 0;
