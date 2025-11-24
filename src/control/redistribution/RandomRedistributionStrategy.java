@@ -1,6 +1,9 @@
 package control.redistribution;
 import java.util.List;
 import station.Station;
+import java.util.Random;
+import vehicle.Vehicle;
+import exception.TakenSpotException;
 
 /**
  * class for Random Redistribution Strategy
@@ -13,6 +16,16 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
      */
     @Override
     public void redistribution(List<Station> stations) {
-        // TODO
+        List<Vehicle> vehicles = this.getVehiclesList(stations);
+        Random random = new Random();
+        Station actual;
+        try {
+            while (!vehicles.isEmpty()) {
+                actual = stations.get(random.nextInt(stations.size()));
+                actual.depositVehicle(vehicles.remove(0));
+            }
+        } catch (TakenSpotException e) {
+            System.err.println("Error while redistributing Vehicles !");
+        }
     }
 }
