@@ -1,6 +1,8 @@
 package control;
 
 import vehicle.Vehicle;
+
+import java.util.ArrayList;
 import java.util.List;
 import station.Station;
 import control.redistribution.RedistributionStrategy;
@@ -15,6 +17,8 @@ public class ControlCenter {
     private List<Station> stations;
     /** The redistribution strategy */
     private RedistributionStrategy redistributionStrategy;
+    /** Capacity of each Station */
+    public static int STATION_CAPACITY = 5; 
 
     /**
      * Build a ControlCenter object with the given number of stations
@@ -34,6 +38,13 @@ public class ControlCenter {
             instance = new ControlCenter(nbStations); 
         }
         return instance;
+    }
+
+    /** 
+     * Reset the ControlCenter instance, only used for tests !!
+     */
+    public static void reset() {
+        instance = null;
     }
 
     /**
@@ -66,13 +77,16 @@ public class ControlCenter {
      * @return the list of stations
      */
     private List<Station> createStation(int nbStations) {
-        // TODO
-        return null;
+        List<Station> list = new ArrayList<>();
+        for (int i = 0; i < nbStations; i++) {
+            list.add(new Station("" + i + "", this.STATION_CAPACITY));
+        }
+        return list;
     }
 
 
     public void redistribution() {
-        // TODO
+        this.redistributionStrategy.redistribution(stations);
     }
 
     public void SendOperator(){
