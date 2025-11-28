@@ -1,10 +1,7 @@
 package control.redistribution;
 
-import java.util.ArrayList;
 import java.util.List;
-
 import exception.TakenSpotException;
-import station.Spot;
 import station.Station;
 import vehicle.Vehicle; 
 /**
