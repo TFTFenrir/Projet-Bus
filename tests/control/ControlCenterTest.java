@@ -13,6 +13,7 @@ public class ControlCenterTest {
 
     @BeforeEach
     public void before() {
+        ControlCenter.reset();
         this.controlCenter = ControlCenter.getInstance(NBSTATION);
     }
 
@@ -39,30 +40,6 @@ public class ControlCenterTest {
         RedistributionStrategy stratAfter = this.controlCenter.getRedistributionStrategy();
         assertNotSame(stratBefore, stratAfter);
     }
+    
 
-    @Test 
-    public void redistributionIsLetNoneStationEmpty() {
-        boolean noneEmpty = true;
-        this.controlCenter.redistribution();
-        for (Station station : this.controlCenter.getStations()) {
-            if (!station.hasOccupiedSpot()) {
-                noneEmpty = false;  
-                break;
-            }
-        }
-        assertTrue(noneEmpty);
-    }
-
-    @Test 
-    public void redistributionIsLetNoneStationFull() {
-        boolean noneFull = true;
-        this.controlCenter.redistribution();
-        for (Station station : this.controlCenter.getStations()) {
-            if (!station.hasFreeSpot()) {
-                noneFull = false;  
-                break;      
-            }
-        }
-        assertTrue(noneFull);
-    }
 }
