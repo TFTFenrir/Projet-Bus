@@ -10,7 +10,7 @@ import control.redistribution.RedistributionStrategy;
 /**
  * Singleton class for ControlCenter object
  */
-public class ControlCenter {
+public class ControlCenter implements Observer{
     /** The single instance of ControlCenter */
     private static ControlCenter instance; 
     /** The station List */
@@ -94,6 +94,13 @@ public class ControlCenter {
     }
 
     public void FreeToRented(Vehicle vehicle){
+        // TODO
+    }
+
+    /**
+     * Update the stations based on the received signal
+     */
+    public void update() {
         // TODO
     }
 }

@@ -13,7 +13,7 @@ import java.util.Random;
 /**
  * Represents a station containing multiple spots
  */
-public class Station {
+public class Station implements Subject {
 
     private final String id;
     private final List<Spot> spots;
@@ -109,5 +109,28 @@ public class Station {
         long free = spots.stream().filter(Spot::isFree).count();
         long occupied = spots.size() - free;
         return "Station[" + id + "] Free: " + free + ", Occupied: " + occupied;
+    }
+
+    /**
+     * Add an Observer
+     * @param obs - the observer we want to add
+     */
+    public void attach(Observer obs){
+        // TODO
+    }
+
+    /**
+     * Remove an Observer
+     * @param obs - the observer we want to remove
+     */
+    public void detach(Observer obs) {
+        //TODO
+    }
+
+    /**
+     * Notify the Observer 
+     */
+    public void notify() {
+        //TODO
     }
 }
