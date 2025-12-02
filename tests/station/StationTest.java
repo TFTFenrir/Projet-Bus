@@ -16,10 +16,17 @@ import static org.junit.jupiter.api.Assertions.*;
 public class StationTest {
 
     private Station station;
+    //private Vehicle vTest;
 
     @BeforeEach
     public void init() {
-        this.station = new Station("La Station Test",2);
+        this.station = new Station("La Station Test",1);
+        //this.vTest = new Bike();
+    }
+
+    @Test 
+    public void hasFreeSpotIsCorrect() {
+
     }
 
     @Test 
