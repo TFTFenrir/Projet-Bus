@@ -5,12 +5,14 @@ import vehicle.Vehicle;
 import java.util.ArrayList;
 import java.util.List;
 import station.Station;
+import station.listener.StationListener;
+import station.event.*;
 import control.redistribution.RedistributionStrategy;
 
 /**
  * Singleton class for ControlCenter object
  */
-public class ControlCenter implements CCObserver{
+public class ControlCenter implements StationListener{
     /** The single instance of ControlCenter */
     private static ControlCenter instance; 
     /** The station List */
@@ -80,30 +82,53 @@ public class ControlCenter implements CCObserver{
         List<Station> list = new ArrayList<>();
         for (int i = 0; i < nbStations; i++) {
             Station s = new Station("" + i + "", this.STATION_CAPACITY);
-            s.attach(this);
+            s.addListener(this);
             list.add(s);
         }
         return list;
     }
 
-
+    /**
+     * Operate the redistribution by the strategy
+     */
     public void redistribution() {
         this.redistributionStrategy.redistribution(stations);
     }
 
-    public void SendOperator(){
-        // TODO
-    }
-
-    public void FreeToRented(Vehicle vehicle){
-        // TODO
+    /**
+     * Act when a vehicle is deposited in a station
+     * @param event - the VehicleDepositedEvent
+     */
+    public void vehicleDeposited(VehicleDepositedEvent event) {
+        
     }
 
     /**
-     * Update the stations based on the received signal
+     * Act when a vehicle is rented in a station
+     * @param event - the VehicleRentedEvent
      */
-    @Override
-    public void update(String message) {
-        System.out.println(message);
+    public void vehicleRented(VehicleRentedEvent event) {
+
     }
+
+    /**
+     * Act when a station is Full
+     * @param event - the StationFullEvent
+     */
+    public void stationFull(StationFullEvent event) {
+
+    }
+
+    /**
+     * Act when a station is empty
+     * @param event - the StationEmptyEvent
+     */
+    public void stationEmpty(StationEmptyEvent event) {
+
+    }
+
+
+
+    
+
 }

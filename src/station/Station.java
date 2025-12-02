@@ -2,9 +2,10 @@ package station;
 
 import vehicle.Vehicle;
 import user.User;
-import control.CCObserver;
 import exception.TakenSpotException;
 import exception.VehicleStateException;
+import station.event.*;
+import station.listener.StationListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,11 +14,16 @@ import java.util.Random;
 /**
  * Represents a station containing multiple spots
  */
-public class Station implements StationSubject {
+public class Station {
 
+    /** Station unique id */
     private final String id;
+    /** Spots list */
     private final List<Spot> spots;
-    private CCObserver observer;   
+    /** Listeners list */
+    private List<StationListener> listeners;
+
+    /** Random Attribute */
     private final Random random = new Random();
 
     /**
@@ -27,6 +33,7 @@ public class Station implements StationSubject {
      */
     public Station(String id, int capacity) {
         this.id = id;
+        this.listeners = new ArrayList<>();
         this.spots = new ArrayList<>(capacity);
         for (int i = 0; i < capacity; i++) {
             this.spots.add(new Spot());
@@ -62,7 +69,7 @@ public class Station implements StationSubject {
         for (Spot spot : spots) {
             if (spot.isFree()) {
                 spot.park(vehicle);
-                // notifyControlCenter();
+                this.fireVehicleDeposited(vehicle);
                 return;
             }
         }
@@ -88,18 +95,9 @@ public class Station implements StationSubject {
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
         //  spot.rent();
-        notifyCC(user.getName() + " has rented a vehicle !");
+        //notifyCC(user.getName() + " has rented a vehicle !");
     }
-/**
-*    /**
-*    * Notify the control center about a change
-*     
-*    private void notifyControlCenter() {
-*        if (controlCenter != null) {
-*            controlCenter.stationStateChanged(this);
-*        }
-*    }
-*/
+
     @Override
     public String toString() {
         long free = spots.stream().filter(Spot::isFree).count();
@@ -108,29 +106,88 @@ public class Station implements StationSubject {
     }
 
     /**
-     * Add an Observer
-     * @param obs - the observer we want to add
+     * Get the listeners list
+     * @return the listeners list
      */
-    @Override
-    public void attach(CCObserver obs){
-        this.observer = obs;
+    public List<StationListener> getListeners() {
+        return this.listeners;
     }
 
     /**
-     * Remove an Observer
-     * @param obs - the observer we want to remove
+     * Add a Listener to the listeners list
+     * @param listener - the listener we want to add
      */
-    @Override
-    public void detach(CCObserver obs) {
-        this.observer = null;
+    public synchronized void addListener(StationListener listener) {
+        this.listeners.add(listener);
     }
 
     /**
-     * Notify the Observer 
+     * Remove a Listener from the listeners list
+     * @param listener - the listener we want to remove
      */
-    @Override
-    public void notifyCC(String message,Station station) {
-        String fullMessage = "Station["+id+"] :" + message;
-        this.observer.update(message);
+    public synchronized void removeListener(StationListener listener) {
+        this.listeners.remove(listener);
     }
+
+    /**
+     * Fire the VehicleDepositedEvent with the given vehicle
+     * @param vehicle - the deposited vehicle
+     */
+    private void fireVehicleDeposited(Vehicle vehicle) {
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        if (sl.size() == 0) {return;}
+        VehicleDepositedEvent event = new VehicleDepositedEvent(this,vehicle);
+        for (StationListener listener : sl) {
+            listener.vehicleDeposited(event);
+        }
+    }
+
+    /**
+     * Fire the VehicleRentedEvent with the given vehicle and user
+     * @param vehicle - the rented vehicle
+     * @param user - the renter
+     */
+    private void fireVehicleRented(Vehicle vehicle,User user) {
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        if (sl.size() == 0) {return;}
+        VehicleRentedEvent event = new VehicleRentedEvent(this,vehicle,user);
+        for (StationListener listener : sl) {
+            listener.vehicleRented(event);
+        }
+    }
+
+    /**
+     * Fire the StationFullEvent 
+     */
+    private void fireStationFull() {
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        if (sl.size() == 0) {return;}
+        StationFullEvent event = new StationFullEvent(this);
+        for (StationListener listener : sl) {
+            listener.stationFull(event);
+        }
+    }
+
+    /**
+     * Fire the StationEmptyEvent 
+     */
+    private void fireStationEmpty() {
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        if (sl.size() == 0) {return;}
+        StationEmptyEvent event = new StationEmptyEvent(this);
+        for (StationListener listener : sl) {
+            listener.stationEmpty(event);
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
 }

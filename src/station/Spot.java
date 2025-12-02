@@ -52,8 +52,7 @@ public class Spot {
             throw new FreeSpotException("This spot is already empty!");
         }
         this.vehicle.rent();
-        this.vehicle = null; // remove from spot
-        // TODO: notify station or control center
+        this.vehicle = null;
     }
 
 
