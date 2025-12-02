@@ -4,6 +4,7 @@ import vehicle.Vehicle;
 import user.User;
 import exception.TakenSpotException;
 import exception.VehicleStateException;
+import exception.FreeSpotException;
 import station.event.*;
 import station.listener.StationListener;
 
@@ -22,7 +23,14 @@ public class Station {
     private final List<Spot> spots;
     /** Listeners list */
     private List<StationListener> listeners;
-
+    /** Empty State counter MAX */
+    public static int MAX_EMPTY = 2;
+    /** Full State counter MAX */
+    public static int MAX_FULL = 2;
+    /** Empty state counter */
+    private int empty;
+    /** Full state counter */
+    private int full;
     /** Random Attribute */
     private final Random random = new Random();
 
@@ -33,6 +41,8 @@ public class Station {
      */
     public Station(String id, int capacity) {
         this.id = id;
+        this.empty = 0;
+        this.full = 0;
         this.listeners = new ArrayList<>();
         this.spots = new ArrayList<>(capacity);
         for (int i = 0; i < capacity; i++) {
@@ -60,6 +70,30 @@ public class Station {
      */
     public boolean hasOccupiedSpot() {
         return spots.stream().anyMatch(spot -> !spot.isFree());
+    }
+
+    /**
+     * Get the empty counter
+     * @return the empty counter
+     */
+    public int getEmptyCount() {
+        return this.empty;
+    }
+
+    /**
+     * Get the full counter
+     * @return the full counter
+     */
+    public int getFullCount() {
+        return this.full;
+    }
+
+    /**
+     * Reset the two empty and full counters
+     */
+    public void resetCounters() {
+        this.empty = 0;
+        this.full = 0;
     }
 
     /**
@@ -94,8 +128,13 @@ public class Station {
 
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
-        //  spot.rent();
-        //notifyCC(user.getName() + " has rented a vehicle !");
+        try {
+            spot.rent();
+        } catch (FreeSpotException e) {
+            System.err.println(e.getMessage());
+        }
+        Vehicle v = spot.getVehicle();
+        this.fireVehicleRented(v,user);
     }
 
     @Override
@@ -134,7 +173,7 @@ public class Station {
      * @param vehicle - the deposited vehicle
      */
     private void fireVehicleDeposited(Vehicle vehicle) {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
+        ArrayList<StationListener> sl = new ArrayList<StationListener>(this.listeners);
         if (sl.size() == 0) {return;}
         VehicleDepositedEvent event = new VehicleDepositedEvent(this,vehicle);
         for (StationListener listener : sl) {
@@ -148,7 +187,7 @@ public class Station {
      * @param user - the renter
      */
     private void fireVehicleRented(Vehicle vehicle,User user) {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
+        ArrayList<StationListener> sl = new ArrayList<StationListener>(this.listeners);
         if (sl.size() == 0) {return;}
         VehicleRentedEvent event = new VehicleRentedEvent(this,vehicle,user);
         for (StationListener listener : sl) {
@@ -160,7 +199,7 @@ public class Station {
      * Fire the StationFullEvent 
      */
     private void fireStationFull() {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
+        ArrayList<StationListener> sl = new ArrayList<StationListener>(this.listeners);
         if (sl.size() == 0) {return;}
         StationFullEvent event = new StationFullEvent(this);
         for (StationListener listener : sl) {
@@ -172,7 +211,7 @@ public class Station {
      * Fire the StationEmptyEvent 
      */
     private void fireStationEmpty() {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
+        ArrayList<StationListener> sl = new ArrayList<StationListener>(this.listeners);
         if (sl.size() == 0) {return;}
         StationEmptyEvent event = new StationEmptyEvent(this);
         for (StationListener listener : sl) {
@@ -180,14 +219,22 @@ public class Station {
         }
     }
 
-
-
-
-
-
-
-
-
-
+    /**
+     * Make a check on the Station's state
+     */
+    public void checkState() {
+        if (!this.hasOccupiedSpot()) {
+            this.empty++;
+            if (this.empty == Station.MAX_EMPTY) {
+                this.fireStationEmpty();
+            }
+        }
+        if (!this.hasFreeSpot()) {
+            this.full++;
+            if (this.full == Station.MAX_FULL) {
+                this.fireStationFull();
+            }
+        }
+    }
 
 }
