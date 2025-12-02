@@ -10,7 +10,7 @@ import control.redistribution.RedistributionStrategy;
 /**
  * Singleton class for ControlCenter object
  */
-public class ControlCenter implements Observer{
+public class ControlCenter implements CCObserver{
     /** The single instance of ControlCenter */
     private static ControlCenter instance; 
     /** The station List */
@@ -79,7 +79,9 @@ public class ControlCenter implements Observer{
     private List<Station> createStation(int nbStations) {
         List<Station> list = new ArrayList<>();
         for (int i = 0; i < nbStations; i++) {
-            list.add(new Station("" + i + "", this.STATION_CAPACITY));
+            Station s = new Station("" + i + "", this.STATION_CAPACITY);
+            s.attach(this);
+            list.add(s);
         }
         return list;
     }
@@ -100,7 +102,8 @@ public class ControlCenter implements Observer{
     /**
      * Update the stations based on the received signal
      */
-    public void update() {
-        // TODO
+    @Override
+    public void update(String message) {
+        System.out.println(message);
     }
 }

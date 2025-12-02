@@ -2,7 +2,7 @@ package station;
 
 import vehicle.Vehicle;
 import user.User;
-import control.ControlCenter;
+import control.CCObserver;
 import exception.TakenSpotException;
 import exception.VehicleStateException;
 
@@ -13,11 +13,11 @@ import java.util.Random;
 /**
  * Represents a station containing multiple spots
  */
-public class Station implements Subject {
+public class Station implements StationSubject {
 
     private final String id;
     private final List<Spot> spots;
-    private ControlCenter controlCenter; // centre de contrôle observateur
+    private CCObserver observer;   
     private final Random random = new Random();
 
     /**
@@ -35,10 +35,6 @@ public class Station implements Subject {
 
     public String getId() {
         return this.id;
-    }
-
-    public void setControlCenter(ControlCenter cc) {
-        this.controlCenter = cc;
     }
 
     public List<Spot> getSpots() {
@@ -92,7 +88,7 @@ public class Station implements Subject {
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
         //  spot.rent();
-        //notifyControlCenter();
+        notifyCC(user.getName() + " has rented a vehicle !");
     }
 /**
 *    /**
@@ -115,22 +111,26 @@ public class Station implements Subject {
      * Add an Observer
      * @param obs - the observer we want to add
      */
-    public void attach(Observer obs){
-        // TODO
+    @Override
+    public void attach(CCObserver obs){
+        this.observer = obs;
     }
 
     /**
      * Remove an Observer
      * @param obs - the observer we want to remove
      */
-    public void detach(Observer obs) {
-        //TODO
+    @Override
+    public void detach(CCObserver obs) {
+        this.observer = null;
     }
 
     /**
      * Notify the Observer 
      */
-    public void notify() {
-        //TODO
+    @Override
+    public void notifyCC(String message,Station station) {
+        String fullMessage = "Station["+id+"] :" + message;
+        this.observer.update(message);
     }
 }
