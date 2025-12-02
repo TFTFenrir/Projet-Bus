@@ -134,7 +134,7 @@ public class Station {
      * @param vehicle - the deposited vehicle
      */
     private void fireVehicleDeposited(Vehicle vehicle) {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
         if (sl.size() == 0) {return;}
         VehicleDepositedEvent event = new VehicleDepositedEvent(this,vehicle);
         for (StationListener listener : sl) {
@@ -148,7 +148,7 @@ public class Station {
      * @param user - the renter
      */
     private void fireVehicleRented(Vehicle vehicle,User user) {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
         if (sl.size() == 0) {return;}
         VehicleRentedEvent event = new VehicleRentedEvent(this,vehicle,user);
         for (StationListener listener : sl) {
@@ -160,7 +160,7 @@ public class Station {
      * Fire the StationFullEvent 
      */
     private void fireStationFull() {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
         if (sl.size() == 0) {return;}
         StationFullEvent event = new StationFullEvent(this);
         for (StationListener listener : sl) {
@@ -172,7 +172,7 @@ public class Station {
      * Fire the StationEmptyEvent 
      */
     private void fireStationEmpty() {
-        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners;
+        ArrayList<StationListener> sl = (ArrayList<StationListener>) this.listeners.clone();
         if (sl.size() == 0) {return;}
         StationEmptyEvent event = new StationEmptyEvent(this);
         for (StationListener listener : sl) {
