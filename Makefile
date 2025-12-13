@@ -44,8 +44,8 @@ test :
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/factory/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/station/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/control/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/control/redistribution/*.java
+	javac -classpath junit-console.jar:classes -d $(dest) tests/control/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/control/operator/*.java 
 	javac -classpath junit-console.jar:classes -d $(dest) tests/user/*.java
 	java -jar junit-console.jar -classpath tests:classes -scan-classpath 

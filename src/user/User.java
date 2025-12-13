@@ -7,7 +7,7 @@ import exception.NotEnoughMoneyException;
 /**
  * Represents a user who can rent vehicles and has a certain amount of money.
  */
-public abstract class User {
+public class User {
     
     /** The amount of money currently owned by the user.*/
     protected double money;
