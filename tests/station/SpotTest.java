@@ -62,7 +62,6 @@ public class SpotTest {
     public void rentOKTest() throws FreeSpotException, VehicleStateException, TakenSpotException {
         this.spot.park(this.bike);
         this.spot.rent();
-
         assertTrue(this.spot.isFree());
         assertNull(this.spot.getVehicle());
         assertTrue(this.bike.isRented()); 
