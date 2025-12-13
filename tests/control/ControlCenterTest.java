@@ -9,12 +9,15 @@ import org.junit.jupiter.api.*;
 public class ControlCenterTest {
 
     private ControlCenter controlCenter;
+    private RedistribMock strat;
     private final int NBSTATION = 5;
 
     @BeforeEach
     public void before() {
         ControlCenter.reset();
         this.controlCenter = ControlCenter.getInstance(NBSTATION);
+        this.strat = new RedistribMock();
+        RedistribMock.REDISTRIB_COUNT = 0;
     }
 
     @Test
@@ -39,6 +42,15 @@ public class ControlCenterTest {
         this.controlCenter.setRedistributionStrategy(new RandomRedistributionStrategy());
         RedistributionStrategy stratAfter = this.controlCenter.getRedistributionStrategy();
         assertNotSame(stratBefore, stratAfter);
+    }
+
+    @Test
+    public void redistributionCallTheRedistribStrategyMethod() {
+        this.controlCenter.setRedistributionStrategy(this.strat);
+        int countBefore = RedistribMock.REDISTRIB_COUNT;
+        this.controlCenter.redistribution();
+        int countAfter = RedistribMock.REDISTRIB_COUNT;
+        assertEquals(countAfter,countBefore + 1);
     }
     
 

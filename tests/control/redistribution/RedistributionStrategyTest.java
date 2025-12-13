@@ -31,7 +31,7 @@ public abstract class RedistributionStrategyTest {
         for (int i = 0; i < 5; i++) {
             try {
                 last.depositVehicle(factory.createVehicle());
-            } catch (TakenSpotException e) {
+            } catch (Exception e) {
                 System.err.println("Error while init redistr tests");
             }
         }
