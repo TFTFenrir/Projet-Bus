@@ -23,7 +23,7 @@ public class RoundRobinRedistributionStrategy extends RedistributionStrategy {
                 actual.depositVehicle(vehicles.remove(0)); 
                 index = (index == stations.size() - 1)?0:index+1;
             }
-        } catch (TakenSpotException e) {
+        } catch (Exception e) {
             System.err.println("Error while redistributing Vehicles !");
         }
     }

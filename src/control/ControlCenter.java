@@ -4,10 +4,14 @@ import vehicle.Vehicle;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 import station.Station;
 import station.listener.StationListener;
 import station.event.*;
+import station.StationTracker;
 import control.redistribution.RedistributionStrategy;
+import user.User;
+
 
 /**
  * Singleton class for ControlCenter object
@@ -17,17 +21,21 @@ public class ControlCenter implements StationListener{
     private static ControlCenter instance; 
     /** The station List */
     private List<Station> stations;
+    /** Map that associate Stations with a Tracker */
+    private HashMap<Station,StationTracker> trackers;
     /** The redistribution strategy */
     private RedistributionStrategy redistributionStrategy;
     /** Capacity of each Station */
-    public static int STATION_CAPACITY = 5; 
+    public static int STATION_CAPACITY = 5;
+    /** Count before Redistribution */
+    public static int REDIS_COUNT = 2;
 
     /**
      * Build a ControlCenter object with the given number of stations
      * @param nbStations - the number of stations
      */
     private ControlCenter(int nbStations) {
-        this.stations = createStation(nbStations);
+        this.createStation(nbStations);
     }
 
     /**
@@ -76,16 +84,16 @@ public class ControlCenter implements StationListener{
     /**
      * Create a list of stations
      * @param nbStations - the number of stations
-     * @return the list of stations
      */
-    private List<Station> createStation(int nbStations) {
-        List<Station> list = new ArrayList<>();
+    private void createStation(int nbStations) {
+        this.stations = new ArrayList<>();
+        this.trackers = new HashMap<>();
         for (int i = 0; i < nbStations; i++) {
-            Station s = new Station("" + i + "", this.STATION_CAPACITY);
+            Station s = new Station("" + i, ControlCenter.STATION_CAPACITY);
             s.addListener(this);
-            list.add(s);
+            this.stations.add(s);
+            this.trackers.put(s,new StationTracker());
         }
-        return list;
     }
 
     /**
@@ -93,6 +101,9 @@ public class ControlCenter implements StationListener{
      */
     public void redistribution() {
         this.redistributionStrategy.redistribution(stations);
+        for (StationTracker tracker : this.trackers.values()) {
+            tracker.reset();
+        }
     }
 
     /**
@@ -100,7 +111,10 @@ public class ControlCenter implements StationListener{
      * @param event - the VehicleDepositedEvent
      */
     public void vehicleDeposited(VehicleDepositedEvent event) {
-        
+        Station source = (Station) event.getSource();
+        this.trackers.get(source).reset();
+        Vehicle vehicle = event.getDepositedVehicle();
+        System.out.println("A Vehicle have been deposited : " + vehicle + " in station " + source);
     }
 
     /**
@@ -108,7 +122,11 @@ public class ControlCenter implements StationListener{
      * @param event - the VehicleRentedEvent
      */
     public void vehicleRented(VehicleRentedEvent event) {
-
+        Station source = (Station) event.getSource();
+        this.trackers.get(source).reset();
+        Vehicle vehicle = event.getRentedVehicle();
+        User user = event.getUserRent();
+        System.out.println("The user " + user.getName() + " rented the vehicle : " + vehicle);
     }
 
     /**
@@ -116,7 +134,13 @@ public class ControlCenter implements StationListener{
      * @param event - the StationFullEvent
      */
     public void stationFull(StationFullEvent event) {
-
+        Station station = (Station) event.getSource();
+        if (this.trackers.get(station).getFull() == ControlCenter.REDIS_COUNT) {
+            System.out.println("Station " + station + " is full since a long period. Starting Redistribution...");
+            this.redistribution();
+        } else {
+            this.trackers.get(station).incrFull();
+        }
     }
 
     /**
@@ -124,11 +148,13 @@ public class ControlCenter implements StationListener{
      * @param event - the StationEmptyEvent
      */
     public void stationEmpty(StationEmptyEvent event) {
-
+        Station station = (Station) event.getSource();
+        if (this.trackers.get(station).getEmpty() == ControlCenter.REDIS_COUNT) {
+            System.out.println("Station " + station + " is empty since a long period. Starting Redistribution...");
+            this.redistribution();
+        } else {
+            this.trackers.get(station).incrEmpty();
+        }
     }
-
-
-
-    
 
 }
