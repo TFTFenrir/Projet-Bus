@@ -85,7 +85,7 @@ public class Station implements StationSubject{
     /**
      * Rent a vehicle from a random occupied spot for the given user
      */
-    public void rentVehicle(User user) throws EmptyStationException,VehicleStateException {
+    public Vehicle rentVehicle(User user) throws EmptyStationException, VehicleStateException, FreeSpotException {
         if (!this.hasOccupiedSpot()) {
             throw new EmptyStationException("This station is Empty");
         }
@@ -102,8 +102,9 @@ public class Station implements StationSubject{
         } catch (FreeSpotException e) {
             System.err.println(e.getMessage());
         }
-        Vehicle v = spot.getVehicle();
-        this.fireVehicleRented(v,user);
+        Vehicle v = spot.rent();
+        this.fireVehicleRented(v, user);
+        return v;
     }
 
     @Override
@@ -148,6 +149,7 @@ public class Station implements StationSubject{
         for (StationListener listener : sl) {
             listener.vehicleDeposited(event);
         }
+        checkState();
     }
 
     /**
@@ -162,6 +164,7 @@ public class Station implements StationSubject{
         for (StationListener listener : sl) {
             listener.vehicleRented(event);
         }
+        checkState();
     }
 
     /**

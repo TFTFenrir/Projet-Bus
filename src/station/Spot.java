@@ -47,12 +47,14 @@ public class Spot {
     /** Make the given user rent the vehicle set on the spot 
      * @throws FreeSpotException 
      * @throws VehicleStateException */
-    public void rent() throws FreeSpotException, VehicleStateException {
+    public Vehicle rent() throws FreeSpotException, VehicleStateException {
         if (isFree()) {
             throw new FreeSpotException("This spot is already empty!");
         }
-        this.vehicle.rent();
+        Vehicle v = this.vehicle;
+        v.rent();
         this.vehicle = null;
+        return v;
     }
 
 

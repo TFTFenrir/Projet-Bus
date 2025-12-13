@@ -1,6 +1,8 @@
 package vehicle;
+
 import vehicle.state.*;
 import exception.VehicleStateException;
+import control.operator.Operator;
 
 /**
  * Represents a basic vehicle with attributes such as price, 
@@ -131,5 +133,13 @@ public abstract class Vehicle {
      */
     public void steal() throws VehicleStateException{
         this.state.steal(this);
+    }
+
+    /**
+     * Accept a visitor operator to perform an action on this vehicle.
+     * @param operator the visitor
+     */
+    public void accept(Operator operator) {
+        operator.visit(this);
     }
 }
