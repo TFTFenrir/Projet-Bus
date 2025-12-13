@@ -1,10 +1,8 @@
 package station;
 
+import exception.*;
 import vehicle.Vehicle;
 import user.User;
-import exception.TakenSpotException;
-import exception.VehicleStateException;
-import exception.FreeSpotException;
 import station.event.*;
 import station.listener.StationListener;
 
@@ -15,7 +13,7 @@ import java.util.Random;
 /**
  * Represents a station containing multiple spots
  */
-public class Station {
+public class Station implements StationSubject{
 
     /** Station unique id */
     private final String id;
@@ -27,10 +25,6 @@ public class Station {
     public static int MAX_EMPTY = 2;
     /** Full State counter MAX */
     public static int MAX_FULL = 2;
-    /** Empty state counter */
-    private int empty;
-    /** Full state counter */
-    private int full;
     /** Random Attribute */
     private final Random random = new Random();
 
@@ -41,8 +35,6 @@ public class Station {
      */
     public Station(String id, int capacity) {
         this.id = id;
-        this.empty = 0;
-        this.full = 0;
         this.listeners = new ArrayList<>();
         this.spots = new ArrayList<>(capacity);
         for (int i = 0; i < capacity; i++) {
@@ -72,34 +64,14 @@ public class Station {
         return spots.stream().anyMatch(spot -> !spot.isFree());
     }
 
-    /**
-     * Get the empty counter
-     * @return the empty counter
-     */
-    public int getEmptyCount() {
-        return this.empty;
-    }
-
-    /**
-     * Get the full counter
-     * @return the full counter
-     */
-    public int getFullCount() {
-        return this.full;
-    }
-
-    /**
-     * Reset the two empty and full counters
-     */
-    public void resetCounters() {
-        this.empty = 0;
-        this.full = 0;
-    }
 
     /**
      * Deposit a vehicle in a free spot
      */
-    public void depositVehicle(Vehicle vehicle) throws  TakenSpotException {
+    public void depositVehicle(Vehicle vehicle) throws FullStationException,TakenSpotException {
+        if (!this.hasFreeSpot()) {
+            throw new FullStationException("This station is already full");
+        }
         for (Spot spot : spots) {
             if (spot.isFree()) {
                 spot.park(vehicle);
@@ -113,19 +85,16 @@ public class Station {
     /**
      * Rent a vehicle from a random occupied spot for the given user
      */
-    public void rentVehicle(User user) throws  VehicleStateException {
+    public void rentVehicle(User user) throws EmptyStationException,VehicleStateException {
+        if (!this.hasOccupiedSpot()) {
+            throw new EmptyStationException("This station is Empty");
+        }
         List<Spot> occupied = new ArrayList<>();
         for (Spot spot : spots) {
             if (!spot.isFree()) {
                 occupied.add(spot);
             }
         }
-
-        if (occupied.isEmpty()) {
-            System.out.println("Station " + id + " is empty! No vehicle to rent.");
-            return;
-        }
-
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
         try {
@@ -224,16 +193,11 @@ public class Station {
      */
     public void checkState() {
         if (!this.hasOccupiedSpot()) {
-            this.empty++;
-            if (this.empty == Station.MAX_EMPTY) {
-                this.fireStationEmpty();
-            }
+            this.fireStationEmpty();
         }
         if (!this.hasFreeSpot()) {
-            this.full++;
-            if (this.full == Station.MAX_FULL) {
-                this.fireStationFull();
-            }
+            this.fireStationFull();
+
         }
     }
 
