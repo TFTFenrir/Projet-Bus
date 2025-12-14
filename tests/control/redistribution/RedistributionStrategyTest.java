@@ -2,6 +2,7 @@ package control.redistribution;
 import java.util.ArrayList;
 import java.util.List;
 
+import control.ControlCenter;
 import station.Spot;
 import station.Station;
 import vehicle.factory.BikeFactory;
@@ -17,17 +18,23 @@ public abstract class RedistributionStrategyTest {
 
     protected List<Station> stations;
 
+    /** Replace ControlCenter.NB_VEHICLE */
+    protected int nbVehicles;
+
     protected abstract RedistributionStrategy createRedistributionStrategy();
 
     @BeforeEach
     public void before() {
         this.redistributionStrategy = createRedistributionStrategy();
         this.stations = new ArrayList<>();
+        this.nbVehicles = 0;
         for (int i = 0; i < 3; i++) {
             stations.add(new Station("("+i+")", 5));
+            nbVehicles += 5;
         }
         BikeFactory factory = new BikeFactory();
         Station last = new Station("(3)", 5);
+        nbVehicles+=5;
         for (int i = 0; i < 5; i++) {
             try {
                 last.depositVehicle(factory.createVehicle());
@@ -35,9 +42,12 @@ public abstract class RedistributionStrategyTest {
                 System.err.println("Error while init redistr tests");
             }
         }
+        nbVehicles = nbVehicles /2;
+        ControlCenter.NB_VEHICLE = nbVehicles;
         this.stations.add(last);
     }
 
+    /**
     @Test
     public void numberOfOccupiedSpotsIsTheSameBeforeAndAfterRedistribution() {
         int numberOfOcSpotsBefore = 0;
@@ -54,6 +64,19 @@ public abstract class RedistributionStrategyTest {
             }
         }
         assertEquals(numberOfOcSpotsBefore,numberOfOcSpotsAfter);
+    }
+    */
+
+    @Test
+    public void numberOfOccupiedSpotsIsEqualToNBVEHICLEafterRedistribution() {
+        int numberOfOcSpotsAfter = 0;
+        this.redistributionStrategy.redistribution(this.stations);
+        for (Station station : this.stations) {
+            for (Spot spot : station.getSpots()) {
+                numberOfOcSpotsAfter += (spot.isFree())?0:1;
+            }
+        }
+        assertEquals(ControlCenter.NB_VEHICLE,numberOfOcSpotsAfter);
     }
 
 }

@@ -52,6 +52,15 @@ public class ControlCenterTest {
         int countAfter = RedistribMock.REDISTRIB_COUNT;
         assertEquals(countAfter,countBefore + 1);
     }
+
+    @Test
+    public void nbVehicleIsCorrectAtCreation() {
+        int nb = 0;
+        for (Station station : this.controlCenter.getStations()) {
+            nb += station.getSpots().size();
+        }
+        assertEquals(nb/2, ControlCenter.NB_VEHICLE);
+    }
     
 
 }

@@ -1,6 +1,7 @@
 package control.redistribution;
 import java.util.List;
 
+import control.ControlCenter;
 import station.Spot;
 import station.Station;
 
@@ -16,12 +17,7 @@ public class RoundRobinRedistributionStrategyTest extends RedistributionStrategy
 
     @Test 
     public void redistributionIsBalanced() {
-        int bikeNumber = 0;
-        for (Station station : this.stations) {
-            for (Spot spot : station.getSpots()) {
-                bikeNumber += (spot.isFree())?0:1;
-            }
-        }
+        int bikeNumber = nbVehicles;
         int equilibre = bikeNumber/ this.stations.size();
         this.redistributionStrategy.redistribution(this.stations);
         boolean areBalanced = true;
