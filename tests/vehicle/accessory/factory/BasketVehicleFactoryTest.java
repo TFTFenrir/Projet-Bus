@@ -14,7 +14,7 @@ public class BasketVehicleFactoryTest extends AccessoryFactoryTest{
     @Test
     public void decoratedVehicleHasABasket() {
         assertFalse(this.vehicle instanceof BasketVehicle);
-        this.factory.decorate(this.vehicle);
+        this.vehicle = this.factory.decorate(this.vehicle);
         assertTrue(this.vehicle instanceof  BasketVehicle);
     }
 

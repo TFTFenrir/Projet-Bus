@@ -14,7 +14,7 @@ public class LampVehicleFactoryTest extends AccessoryFactoryTest{
     @Test
     public void decoratedVehicleHasALamp() {
         assertFalse(this.vehicle instanceof LampVehicle);
-        this.factory.decorate(this.vehicle);
+        this.vehicle = this.factory.decorate(this.vehicle);
         assertTrue(this.vehicle instanceof  LampVehicle);
     }
 
