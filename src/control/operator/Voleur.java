@@ -16,7 +16,7 @@ public class Voleur implements Operator {
     @Override
     public void visit(Vehicle vehicle) {
         try {
-            if (vehicle.getState() instanceof LocatedVehicle) {
+            if (vehicle.getState() instanceof AvailableVehicle) {
                 vehicle.steal(); // change state to StolenVehicle
                 System.out.println(vehicle + " has been stolen!");
             } else {

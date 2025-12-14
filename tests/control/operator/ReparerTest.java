@@ -20,10 +20,8 @@ public class ReparerTest {
     public void setup() {
         brokenBike = new Bike();
         brokenBike.changeState(new BrokenVehicle());
-
         availableBike = new Bike();
         availableBike.changeState(new AvailableVehicle());
-
         reparer = new Reparer();
     }
 

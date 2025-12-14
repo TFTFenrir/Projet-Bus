@@ -165,7 +165,6 @@ public class ControlCenter implements StationListener{
      * After a given number of time units, a thief is sent to steal the vehicle.
      * @param event the StationAloneEvent
      */
-    @Override
     public void stationAlone(StationAloneEvent event) {
         Station station = (Station) event.getSource();
         StationTracker tracker = this.trackers.get(station);
@@ -174,6 +173,7 @@ public class ControlCenter implements StationListener{
             for (Spot spot : station.getSpots()) {
                 if (!spot.isFree()) {
                     spot.getVehicle().accept(voleur);
+                    try{ spot.remove();} catch (Exception e) {};
                     break;
                 }
             }

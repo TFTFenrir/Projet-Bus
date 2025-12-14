@@ -1,56 +1,78 @@
 package station;
 
 /**
- * Class for the Station Tracking
+ * Class used to track how long a station stays in specific states
+ * such as full, empty or with a single vehicle.
  */
 public class StationTracker {
-    /** Count for the Full State */
-    int full;
-    /** Count for the Empty State */
-    int empty;
+
+    /** Number of consecutive full states */
+    private int full;
+
+    /** Number of consecutive empty states */
+    private int empty;
+
+    /** Number of consecutive states with exactly one vehicle */
+    private int alone;
 
     /**
-     * Build a new Station Tracker with an initialization to 0
+     * Build a new StationTracker with all counters initialized to 0
      */
     public StationTracker() {
         this.reset();
     }
 
     /**
-     * Reset each count to 0
+     * Reset all counters to 0
      */
     public void reset() {
         this.full = 0;
         this.empty = 0;
+        this.alone = 0;
     }
 
     /**
-     * Increment the full count
+     * Increment the full state counter
      */
     public void incrFull() {
         this.full++;
     }
 
     /**
-     * Increment the empty count
+     * Increment the empty state counter
      */
     public void incrEmpty() {
         this.empty++;
     }
 
     /**
-     * Get the full count
-     * @return the full count
+     * Increment the alone state counter
+     */
+    public void incrAlone() {
+        this.alone++;
+    }
+
+    /**
+     * Get the full state counter
+     * @return the number of consecutive full states
      */
     public int getFull() {
         return this.full;
     }
 
     /**
-     * Get the empty count
-     * @return the empty count
+     * Get the empty state counter
+     * @return the number of consecutive empty states
      */
     public int getEmpty() {
         return this.empty;
+    }
+
+    /**
+     * Get the alone state counter
+     * @return the number of consecutive states with one vehicle
+     */
+    public int getAlone() {
+        return this.alone;
     }
 }
