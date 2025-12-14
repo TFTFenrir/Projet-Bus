@@ -142,4 +142,10 @@ public abstract class Vehicle {
     public void accept(Operator operator) {
         operator.visit(this);
     }
+
+    /**
+     * Give a string representation of a vehicle
+     * @return a String representation
+     */
+    public abstract String toString();
 }

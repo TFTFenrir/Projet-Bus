@@ -15,4 +15,12 @@ public class Bike extends Vehicle {
         super();
         this.price = BIKE_PRICE;
     }
+
+    /**
+     * Give a string representation of a vehicle
+     * @return a String representation
+     */
+    public String toString() {
+        return "Bike";
+    }
 }

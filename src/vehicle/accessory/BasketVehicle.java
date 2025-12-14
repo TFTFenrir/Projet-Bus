@@ -30,4 +30,11 @@ public class BasketVehicle extends Vehicle {
         return this.base.getPrice() + BasketVehicle.BASKET_PRICE;
     }
 
+    /**
+     * Give a string representation of a vehicle
+     * @return a String representation
+     */
+    public String toString() {
+        return base.toString() + "+BASKET";
+    }
 }

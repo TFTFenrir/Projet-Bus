@@ -29,4 +29,12 @@ public class LampVehicle extends Vehicle {
     public int getPrice() {
         return this.base.getPrice() + LampVehicle.LAMP_PRICE;
     }
+
+    /**
+     * Give a string representation of a vehicle
+     * @return a String representation
+     */
+    public String toString() {
+        return base.toString() + "+LAMP";
+    }
 }
