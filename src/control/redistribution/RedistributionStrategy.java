@@ -6,6 +6,7 @@ import exception.FreeSpotException;
 import station.Spot;
 import station.Station;
 import vehicle.Vehicle;
+import vehicle.state.AvailableVehicle;
 
 /**
  * Abstract class for Redistribution Strategy object
@@ -21,7 +22,7 @@ public abstract class RedistributionStrategy {
         for (Station station : stations) {
             for (Spot spot : station.getSpots()) {
                 try {
-                    if (!spot.isFree()) {
+                    if (!spot.isFree() && (spot.getVehicle().getState() instanceof AvailableVehicle)) {
                         vehicles.add(spot.remove());
                     }
                 } catch (FreeSpotException e) {

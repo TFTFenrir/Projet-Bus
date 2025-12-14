@@ -5,6 +5,7 @@ import vehicle.Vehicle;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
+import java.util.Random;
 
 import station.Spot;
 import station.Station;
@@ -28,8 +29,8 @@ public class ControlCenter implements StationListener{
     private HashMap<Station,StationTracker> trackers;
     /** The redistribution strategy */
     private RedistributionStrategy redistributionStrategy;
-    /** Capacity of each Station */
-    public static int STATION_CAPACITY = 5;
+    /** Min Capacity of each Station */
+    public static int STATION_CAPACITY_MIN = 10;
     /** Count before Redistribution */
     public static int REDIS_COUNT = 2;
 
@@ -89,10 +90,11 @@ public class ControlCenter implements StationListener{
      * @param nbStations - the number of stations
      */
     private void createStation(int nbStations) {
+        Random random = new Random();
         this.stations = new ArrayList<>();
         this.trackers = new HashMap<>();
         for (int i = 0; i < nbStations; i++) {
-            Station s = new Station("" + i, ControlCenter.STATION_CAPACITY);
+            Station s = new Station("" + i, random.nextInt(ControlCenter.STATION_CAPACITY_MIN+1) + ControlCenter.STATION_CAPACITY_MIN);
             s.addListener(this);
             this.stations.add(s);
             this.trackers.put(s,new StationTracker());
