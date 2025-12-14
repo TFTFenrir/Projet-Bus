@@ -10,6 +10,11 @@ import vehicle.state.*;
 public class Voleur implements Operator {
 
     /**
+     * Build a Voleur object.
+     */
+    public Voleur() {}
+
+    /**
      * Visit the given vehicle and steal it if it is rented.
      * @param vehicle - the vehicle to steal
      */

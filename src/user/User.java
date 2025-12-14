@@ -83,6 +83,7 @@ public class User {
      * Rents a vehicle and subtracts its price from the user's money.
      * 
      * @param v the vehicle to rent
+     * @throws NotEnoughMoneyException if the user does not have enough money
      */
     public void rentAVehicle(Vehicle v) throws NotEnoughMoneyException {
         int price = v.getPrice();

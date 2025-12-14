@@ -15,6 +15,11 @@ public class VehicleBuilder {
     private final Random random = new Random();
 
     /**
+     * Build a VehicleBuilder object. NEVER USED. Wrote only for doc
+     */
+    public VehicleBuilder() {}
+
+    /**
      * Set the base vehicle we want to build
      * @param vehicle - the vehicle we want to build
      */
@@ -22,6 +27,10 @@ public class VehicleBuilder {
         this.vehicle = vehicle;
     }
 
+    /**
+     * Build a random vehicle from the based one
+     * @return the built vehicle
+     */
     public Vehicle buildRandom() {
         for (AccessoryFactory factory : FactoryRegistry.getAccessoryFactories()) {
             int r = this.random.nextInt(3);

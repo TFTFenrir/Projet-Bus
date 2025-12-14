@@ -11,6 +11,13 @@ import exception.TakenSpotException;
 public class RandomRedistributionStrategy extends RedistributionStrategy {
 
     /**
+     * Build a RandomRedistributionStrategy object
+     */
+    public RandomRedistributionStrategy() {
+        super();
+    }
+
+    /**
      * execute the random redistribution strategy
      * @param stations - the list of stations
      */

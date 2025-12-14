@@ -94,15 +94,15 @@ public abstract class Vehicle {
      * Rent the vehicle
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be rent
      * Otherwise it throw an Exception
+     * @throws VehicleStateException if the state of the vehicle make it unable to be rented
      */
     public void rent() throws VehicleStateException{
         this.state.rent(this);
     }
 
     /** 
-     * Rent the vehicle
-     * This method work and change the vehicle's state only if the actual vehicle's state is good to be rent
-     * Otherwise it throw an Exception
+     * Get if the vehicle is rented or not
+     * @return true if the vehicle is rented, else false
      */
     public boolean isRented() {
         return this.getState() instanceof LocatedVehicle;
@@ -112,6 +112,7 @@ public abstract class Vehicle {
      * Deposit the vehicle
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be deposit
      * Otherwise it throw an Exception
+     * @throws VehicleStateException if the state of the vehicle make it unable to be deposited
      */
     public void deposit() throws VehicleStateException{
         this.state.deposit(this);
@@ -121,6 +122,7 @@ public abstract class Vehicle {
      * Repair the vehicle
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be repair
      * Otherwise it throw an Exception
+     * @throws VehicleStateException if the state of the vehicle make it unable to be repaired
      */
     public void repair() throws VehicleStateException{
         this.state.repair(this);
@@ -130,6 +132,7 @@ public abstract class Vehicle {
      * Steal the vehicle 
      * This method work and change the vehicle's state only if the actual vehicle's state is good to be steal
      * Otherwise it throw an Exception
+     * @throws VehicleStateException if the state of the vehicle make it unable to be stolen
      */
     public void steal() throws VehicleStateException{
         this.state.steal(this);

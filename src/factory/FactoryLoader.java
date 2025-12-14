@@ -5,6 +5,11 @@ package factory;
  */
 public class FactoryLoader {
     /**
+     * Build a FactoryLoader object. NEVER USED. Wrote only for doc
+     */
+    public FactoryLoader(){}
+
+    /**
      * Load all of the projects Factory
      */
     public static void loadFactories() {

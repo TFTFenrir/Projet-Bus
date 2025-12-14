@@ -7,7 +7,12 @@ import vehicle.state.*;
  * Concrete Visitor class for repairing a vehicle.
  * This operator can repair vehicles that are broken.
  */
-public class Reparer implements Operator {
+public class Repairer implements Operator {
+
+    /**
+     * Build a Repairer object. NEVER USED. Wrote only for doc
+     */
+    public Repairer() {}
 
     /**
      * Visit the given vehicle and repair it if it is broken.

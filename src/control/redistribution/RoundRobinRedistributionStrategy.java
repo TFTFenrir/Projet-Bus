@@ -8,7 +8,14 @@ import vehicle.Vehicle;
  * class for Round Robin Redistribution Strategy
  */
 public class RoundRobinRedistributionStrategy extends RedistributionStrategy {
-    
+
+    /**
+     * Build a RoundRobinRedistributionStrategy object.
+     */
+    public RoundRobinRedistributionStrategy() {
+        super();
+    }
+
     /**
      * execute the round robin redistribution strategy
      * @param stations - the list of stations

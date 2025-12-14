@@ -8,13 +8,13 @@ import vehicle.Bike;
 import vehicle.state.*;
 
 /**
- * Unit tests for Reparer visitor
+ * Unit tests for Repairer visitor
  */
-public class ReparerTest {
+public class RepairerTest {
 
     private Vehicle brokenBike;
     private Vehicle availableBike;
-    private Reparer reparer;
+    private Repairer reparer;
 
     @BeforeEach
     public void setup() {
@@ -22,7 +22,7 @@ public class ReparerTest {
         brokenBike.changeState(new BrokenVehicle());
         availableBike = new Bike();
         availableBike.changeState(new AvailableVehicle());
-        reparer = new Reparer();
+        reparer = new Repairer();
     }
 
     @Test

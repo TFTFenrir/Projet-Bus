@@ -18,6 +18,11 @@ public class FactoryRegistry {
     private static final List<AccessoryFactory> accessoryFactories = new ArrayList<>();
 
     /**
+     * Build a FactoryRegistry object. NEVER USED. Wrote only for doc
+     */
+    public FactoryRegistry() {}
+
+    /**
      * Register a new Vehicle Factory to the list
      * @param factory - the factory we want to register
      */

@@ -17,10 +17,16 @@ import vehicle.state.AvailableVehicle;
  * Abstract class for Redistribution Strategy object
  */
 public abstract class RedistributionStrategy {
-    
+
+    /**
+     * Build a RedistributionStrategy object. NEVER USED. Wrote only for doc
+     */
+    public RedistributionStrategy() {}
+
     /**
      * Get the vehicle list from all the stations
      * @param stations - the list of stations
+     * @return the vehicles list
      */
     protected List<Vehicle> getVehiclesList(List<Station> stations) {
         List<Vehicle> vehicles = new ArrayList<>();
