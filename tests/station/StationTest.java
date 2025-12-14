@@ -44,9 +44,10 @@ public class StationTest {
     }
 
     @Test
-    public void rentIsCorrectIfStationNotEmpty() throws EmptyStationException, FullStationException, VehicleStateException, TakenSpotException{
+    public void rentIsCorrectIfStationNotEmpty() throws EmptyStationException, FullStationException, VehicleStateException, TakenSpotException, FreeSpotException{
         this.station.depositVehicle(this.vTest);
         assertTrue(this.station.hasOccupiedSpot());
+        assertTrue(!this.station.getSpots().getFirst().isFree());
         this.station.rentVehicle(new User("All Might"));
         assertFalse(this.station.hasOccupiedSpot());
     }
