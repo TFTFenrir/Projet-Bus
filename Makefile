@@ -14,15 +14,17 @@ exception :
 
 accessory :
 	javac $(srcp) src/vehicle/accessory/*.java -d $(dest)
+	javac $(srcp) src/vehicle/accessory/factory/*.java -d $(dest)
 
 state :
 	javac $(srcp) src/vehicle/state/*.java -d $(dest)
 
 vehicle :
 	javac $(srcp) src/vehicle/*.java -d $(dest)
+	javac $(srcp) src/vehicle/factory/*.java -d $(dest)
 
 factory :
-	javac $(srcp) src/vehicle/factory/*.java -d $(dest)
+	javac $(srcp) src/factory/*.java -d $(dest)
 
 station : 
 	javac $(srcp) src/station/*.java -d $(dest)
@@ -42,6 +44,7 @@ operator :
 test :
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/*.java 
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/*.java
+	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/factory/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/factory/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/station/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/control/redistribution/*.java
