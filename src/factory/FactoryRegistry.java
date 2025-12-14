@@ -1,5 +1,6 @@
 package factory;
 
+import user.factory.UserFactory;
 import vehicle.accessory.factory.AccessoryFactory;
 import vehicle.factory.VehicleFactory;
 
@@ -13,7 +14,7 @@ public class FactoryRegistry {
     /** List of all Vehicle Factories */
     private static final List<VehicleFactory> vehicleFactories = new ArrayList<>();
     /** List of all User Factories */
-
+    private static final List<UserFactory> userFactories = new ArrayList<>();
     /** List of all Accessory Factories */
     private static final List<AccessoryFactory> accessoryFactories = new ArrayList<>();
 
@@ -31,6 +32,14 @@ public class FactoryRegistry {
     }
 
     /**
+     * Register a new User Factory to the list
+     * @param factory - the factory we want to register
+     */
+    public static void register(UserFactory factory) {
+        userFactories.add(factory);
+    }
+
+    /**
      * Register a new Accessory Factory to the list
      * @param factory - the factory we want to register
      */
@@ -44,6 +53,14 @@ public class FactoryRegistry {
      */
     public static List<VehicleFactory> getVehicleFactories() {
         return List.copyOf(vehicleFactories);
+    }
+
+    /**
+     * Get the registered User factories list
+     * @return the list
+     */
+    public static List<UserFactory> getUserFactories() {
+        return List.copyOf(userFactories);
     }
 
     /**

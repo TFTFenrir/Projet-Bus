@@ -4,6 +4,9 @@ srcp = -sourcepath src
 classpath : 
 	export CLASSPATH="src:classes:test:junit-console.jar"
 
+doc :
+	javadoc -sourcepath src -subpackages control exception factory station user vehicle -d docs
+
 compil : exception accessory state vehicle station user factory control redistribution operator
 
 all : 
@@ -31,6 +34,7 @@ station :
 
 user : 
 	javac $(srcp) src/user/*.java -d $(dest)
+	javac $(srcp) src/user/factory/*.java -d $(dest)
 
 control :
 	javac $(srcp) src/control/*.java -d $(dest)
@@ -51,6 +55,7 @@ test :
 	javac -classpath junit-console.jar:classes -d $(dest) tests/control/*.java
 	javac -classpath junit-console.jar:classes -d $(dest) tests/control/operator/*.java 
 	javac -classpath junit-console.jar:classes -d $(dest) tests/user/*.java
+	javac -classpath junit-console.jar:classes -d $(dest) tests/user/factory/*.java
 	java -jar junit-console.jar -classpath tests:classes -scan-classpath 
 
 clean :

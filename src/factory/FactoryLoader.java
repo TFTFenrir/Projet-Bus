@@ -34,7 +34,12 @@ public class FactoryLoader {
      * Load all of the User Factories
      */
     public static void loadUserFactories() {
-
+        try {
+            Class.forName("user.factory.NormalUserFactory");
+            Class.forName("user.factory.StudentUserFactory");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     /**

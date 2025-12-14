@@ -4,6 +4,9 @@
 #ignore class repository
 classes/*
 
+#ignore doc repository
+docs/*
+
 #ignor vscode repository
 .vscode/*
 
