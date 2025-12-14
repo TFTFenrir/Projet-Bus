@@ -177,10 +177,11 @@ public class ControlCenter implements StationListener{
                     break;
                 }
             }
-            tracker.reset();
+            tracker.resetAlone();
         } else {
             tracker.incrAlone();
         }
-    } 
 
+    }
 }
+   

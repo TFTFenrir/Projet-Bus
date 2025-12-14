@@ -75,4 +75,11 @@ public class StationTracker {
     public int getAlone() {
         return this.alone;
     }
+
+    /**
+     * Reset only the alone counter
+     */
+    public void resetAlone() {
+        this.alone = 0;
+    }
 }
