@@ -1,5 +1,6 @@
 package control;
 
+import factory.FactoryLoader;
 import vehicle.Vehicle;
 
 import java.util.ArrayList;
@@ -33,12 +34,16 @@ public class ControlCenter implements StationListener{
     public static int STATION_CAPACITY_MIN = 10;
     /** Count before Redistribution */
     public static int REDIS_COUNT = 2;
+    /** Number of Vehicle to create, start at 0 and calculated after the creation of all stations */
+    public static int NB_VEHICLE;
 
     /**
      * Build a ControlCenter object with the given number of stations
      * @param nbStations - the number of stations
      */
     private ControlCenter(int nbStations) {
+        ControlCenter.NB_VEHICLE = 0;
+        FactoryLoader.loadFactories();
         this.createStation(nbStations);
     }
 
@@ -94,11 +99,14 @@ public class ControlCenter implements StationListener{
         this.stations = new ArrayList<>();
         this.trackers = new HashMap<>();
         for (int i = 0; i < nbStations; i++) {
-            Station s = new Station("" + i, random.nextInt(ControlCenter.STATION_CAPACITY_MIN+1) + ControlCenter.STATION_CAPACITY_MIN);
+            int capacity = random.nextInt(ControlCenter.STATION_CAPACITY_MIN+1) + ControlCenter.STATION_CAPACITY_MIN;
+            Station s = new Station("" + i, capacity);
+            ControlCenter.NB_VEHICLE += capacity;
             s.addListener(this);
             this.stations.add(s);
             this.trackers.put(s,new StationTracker());
         }
+        ControlCenter.NB_VEHICLE = ControlCenter.NB_VEHICLE/2;
     }
 
     /**

@@ -1,11 +1,16 @@
 package control.redistribution;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
+import control.ControlCenter;
 import exception.FreeSpotException;
+import factory.FactoryRegistry;
+import factory.VehicleBuilder;
 import station.Spot;
 import station.Station;
 import vehicle.Vehicle;
+import vehicle.factory.VehicleFactory;
 import vehicle.state.AvailableVehicle;
 
 /**
@@ -28,6 +33,18 @@ public abstract class RedistributionStrategy {
                 } catch (FreeSpotException e) {
                     System.err.println("Error while getting the vehicles list !");
                 }
+            }
+        }
+        if (vehicles.size() < ControlCenter.NB_VEHICLE) {
+            int size = vehicles.size();
+            List<VehicleFactory> factories = FactoryRegistry.getVehicleFactories();
+            Random random = new Random();
+            VehicleFactory factory;
+            VehicleBuilder builder = new VehicleBuilder();
+            for (int i = 0; i < (ControlCenter.NB_VEHICLE - size); i++) {
+                factory = factories.get(random.nextInt(factories.size()));
+                builder.setBaseVehicle(factory.createVehicle());
+                vehicles.add(builder.buildRandom());
             }
         }
         return vehicles;

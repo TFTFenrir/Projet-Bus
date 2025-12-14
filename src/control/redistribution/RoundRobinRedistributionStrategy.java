@@ -21,7 +21,8 @@ public class RoundRobinRedistributionStrategy extends RedistributionStrategy {
             while (!vehicles.isEmpty()) {
                 Station actual = stations.get(index);
                 if (actual.hasFreeSpot()) {
-                    actual.depositVehicle(vehicles.remove(0));
+                    Vehicle vehicle = vehicles.remove(0);
+                    actual.depositVehicle(vehicle);
                 }
                 index = (index == stations.size() - 1)?0:index+1;
             }
