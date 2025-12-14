@@ -21,10 +21,6 @@ public class Station implements StationSubject{
     private final List<Spot> spots;
     /** Listeners list */
     private List<StationListener> listeners;
-    /** Empty State counter MAX */
-    public static int MAX_EMPTY = 2;
-    /** Full State counter MAX */
-    public static int MAX_FULL = 2;
     /** Random Attribute */
     private final Random random = new Random();
 
@@ -97,13 +93,13 @@ public class Station implements StationSubject{
         }
         // Pick a random occupied spot
         Spot spot = occupied.get(random.nextInt(occupied.size()));
+        Vehicle v = null;
         try {
-            spot.rent();
+            v = spot.rent();
+            this.fireVehicleRented(v, user);
         } catch (FreeSpotException e) {
             System.err.println(e.getMessage());
         }
-        Vehicle v = spot.rent();
-        this.fireVehicleRented(v, user);
         return v;
     }
 
