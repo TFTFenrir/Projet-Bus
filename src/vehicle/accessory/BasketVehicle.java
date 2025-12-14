@@ -4,9 +4,7 @@ import vehicle.*;
 /**
  * class for the decorator BasketVehicle object
  */
-public class BasketVehicle extends Vehicle {
-    /** The vehicle we want to add a basket */
-    private Vehicle base;
+public class BasketVehicle extends VehicleDecorator {
 
     /** The basket's price */
     public static int BASKET_PRICE = 5;
@@ -16,8 +14,7 @@ public class BasketVehicle extends Vehicle {
      * @param base - the vehicle we want to decorate with the basket
      */
     public BasketVehicle(Vehicle base) {
-        super();
-        this.base = base;
+        super(base);
     }
 
     /**

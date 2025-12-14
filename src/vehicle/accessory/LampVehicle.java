@@ -4,9 +4,7 @@ import vehicle.*;
 /**
  * class for the decorator LampVehicle object
  */
-public class LampVehicle extends Vehicle {
-    /** The vehicle we want to add a lamp */
-    private Vehicle base;
+public class LampVehicle extends VehicleDecorator {
 
     /** The lamp's price*/
     public static int LAMP_PRICE = 3;
@@ -16,8 +14,7 @@ public class LampVehicle extends Vehicle {
      * @param base - the vehicle we want to decorate with the lamp
      */
     public LampVehicle(Vehicle base) {
-        super();
-        this.base = base;
+        super(base);
     }
 
     /**
