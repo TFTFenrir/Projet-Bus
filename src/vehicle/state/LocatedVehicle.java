@@ -6,12 +6,17 @@ import vehicle.Vehicle;
  * class for the LocatedVehicle State
  */
 public class LocatedVehicle implements VehicleState {
-    
+
+    /**
+     * Build a LocatedVehicle object. NEVER USED. Wrote only for doc
+     */
+    public LocatedVehicle() {}
+
     /**
      * rent the given Vehicle 
      * @param vehicle - the given Vehicle
      * @exception LocatedVehicleException - an already Located vehicle cannot be rent
-     * @see VehicleState.rent()
+     * @see VehicleState#rent(Vehicle)
      */  
     public void rent(Vehicle vehicle) throws LocatedVehicleException{
         throw new LocatedVehicleException("This vehicle is already located and cannot be rent !");
@@ -20,7 +25,7 @@ public class LocatedVehicle implements VehicleState {
     /**
      * deposit the given Vehicle
      * @param vehicle - the given Vehicle
-     * @see VehicleState.deposit()
+     * @see VehicleState#deposit(Vehicle)
      */
     public void deposit(Vehicle vehicle){
         int nbBeforeHs = vehicle.getNbBeforeHs();
@@ -37,7 +42,7 @@ public class LocatedVehicle implements VehicleState {
      * repair the given Vehicle
      * @param vehicle - the given Vehicle
      * @exception LocatedVehicleException - an already Located vehicle cannot be repaired
-     * @see VehicleState.repair()
+     * @see VehicleState#repair(Vehicle)
      */
     public void repair(Vehicle vehicle) throws LocatedVehicleException{
         throw new LocatedVehicleException("This vehicle is located and cannot be repaired !");
@@ -47,7 +52,7 @@ public class LocatedVehicle implements VehicleState {
      * steal the given Vehicle
      * @param vehicle - the given Vehicle
      * @exception LocatedVehicleException - a located vehicle cannot be steal
-     * @see VehicleState.steal()
+     * @see VehicleState#steal(Vehicle)
      */
     public void steal(Vehicle vehicle) throws LocatedVehicleException{
         throw new LocatedVehicleException("This vehicle is located and can't be steal !");

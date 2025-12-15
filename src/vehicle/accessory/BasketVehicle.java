@@ -20,7 +20,7 @@ public class BasketVehicle extends VehicleDecorator {
     /**
      * Get the price of the vehicle + the price of the basket
      * @return the price of the vehicle + the price of the basket
-     * @see Vehicle.getPrice()
+     * @see Vehicle#getPrice()
      */
     @Override
     public int getPrice() {

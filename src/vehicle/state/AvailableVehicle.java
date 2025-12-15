@@ -5,13 +5,17 @@ import vehicle.Vehicle;
 /**
  * class for the AvailableVehicle State
  */
-
 public class AvailableVehicle implements VehicleState {
-    
+
+    /**
+     * Build a AvailableVehicle object. NEVER USED. Wrote only for doc
+     */
+    public AvailableVehicle() {}
+
     /**
      * rent the given Vehicle 
      * @param vehicle - the given Vehicle
-     * @see VehicleState.rent()
+     * @see VehicleState#rent(Vehicle)
      */  
     public void rent(Vehicle vehicle) {
         vehicle.changeState(new LocatedVehicle());
@@ -20,8 +24,8 @@ public class AvailableVehicle implements VehicleState {
     /**
      * deposit the given Vehicle
      * @param vehicle - the given Vehicle
-     * @exception AvailableVehicleException - an Available vehicle cannot be deposit
-     * @see VehicleState.deposit()
+     * @exception AvailableVehicleException - an Available vehicle cannot be deposited
+     * @see VehicleState#deposit(Vehicle)
      */
     public void deposit(Vehicle vehicle) throws AvailableVehicleException{
         throw new AvailableVehicleException("This vehicle is available and can't be deposit !");
@@ -31,7 +35,7 @@ public class AvailableVehicle implements VehicleState {
      * repair the given Vehicle
      * @param vehicle - the given Vehicle
      * @exception AvailableVehicleException - an available vehicle cannot be repaired because it's not broken
-     * @see VehicleState.repair()
+     * @see VehicleState#repair(Vehicle)
      */
     public void repair(Vehicle vehicle) throws AvailableVehicleException{
         throw new AvailableVehicleException("This vehicle is available and doesn't need to be repaired !");
@@ -40,7 +44,7 @@ public class AvailableVehicle implements VehicleState {
     /**
      * steal the given Vehicle
      * @param vehicle - the given Vehicle
-     * @see VehicleState.steal()
+     * @see VehicleState#steal(Vehicle)
      */
     public void steal(Vehicle vehicle) {
         vehicle.changeState(new StolenVehicle());

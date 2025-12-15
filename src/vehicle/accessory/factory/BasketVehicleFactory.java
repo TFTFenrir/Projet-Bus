@@ -9,6 +9,11 @@ import vehicle.accessory.BasketVehicle;
  */
 public class BasketVehicleFactory implements AccessoryFactory{
     /**
+     * Build a BasketVehicleFactory object. NEVER USED. Wrote only for doc
+     */
+    public BasketVehicleFactory() {}
+
+    /**
      * Register the Basket Vehicle Factory to the global registry
      */
     static {

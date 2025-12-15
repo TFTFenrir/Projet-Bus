@@ -20,7 +20,7 @@ public class LampVehicle extends VehicleDecorator {
     /**
      * Get the price of the vehicle + the price of the lamp
      * @return the price of the vehicle + the price of the lamp
-     * @see Vehicle.getPrice()
+     * @see Vehicle#getPrice()
      */
     @Override
     public int getPrice() {

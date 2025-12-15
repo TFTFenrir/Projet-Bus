@@ -7,6 +7,12 @@ import vehicle.Bike;
  * Factory for Bike vehicles
  */
 public class BikeFactory implements VehicleFactory {
+
+    /**
+     * Build a BikeFactory object. NEVER USED. Wrote only for doc
+     */
+    public BikeFactory() {}
+
     /**
      * Register the Bike Factory to the global registry
      */
@@ -23,7 +29,4 @@ public class BikeFactory implements VehicleFactory {
         return new Bike();
     }
 
-    public String toString() {
-        return "oui";
-    }
 }
