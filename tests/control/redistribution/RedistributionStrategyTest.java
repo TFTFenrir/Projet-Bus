@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
 import exception.TakenSpotException;
+import vehicle.state.AvailableVehicle;
 
 public abstract class RedistributionStrategyTest {
 
@@ -55,13 +56,13 @@ public abstract class RedistributionStrategyTest {
         int numberOfOcSpotsAfter = 0;
         for (Station station : this.stations) {
             for (Spot spot : station.getSpots()) {
-                numberOfOcSpotsBefore += (spot.isFree())?0:1;
+                numberOfOcSpotsBefore += (!spot.isFree() && spot.getVehicle().getState() instanceof AvailableVehicle)?1:0;
             }
         }
         this.redistributionStrategy.redistribution(this.stations);
         for (Station station : this.stations) {
             for (Spot spot : station.getSpots()) {
-                numberOfOcSpotsAfter += (spot.isFree())?0:1;
+                numberOfOcSpotsAfter += (!spot.isFree() && spot.getVehicle().getState() instanceof AvailableVehicle)?1:0;
             }
         }
         assertEquals(numberOfOcSpotsBefore,numberOfOcSpotsAfter);
