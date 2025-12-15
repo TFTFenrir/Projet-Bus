@@ -5,7 +5,7 @@ classpath :
 	export CLASSPATH="src:classes:test:junit-console.jar"
 
 doc :
-	javadoc -sourcepath src -subpackages control exception factory station user vehicle -d docs
+	javadoc -sourcepath src -subpackages control exception factory simulation station station.event station.listener user user.factory vehicle vehicle.accessory vehicle.accessory.factory vehicle.factory vehicle.state -d docs
 
 compil : exception accessory state vehicle station user factory control redistribution operator
 
@@ -45,6 +45,13 @@ redistribution :
 operator :
 	javac $(srcp) src/control/operator/*.java -d $(dest)
 
+simulation:
+	javac $(srcp) src/simulation/*.java -d $(dest)
+
+run :
+	javac $(srcp) src/Main.java -d $(dest)
+	java -classpath classes Main $(ARGS)
+
 test :
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/*.java 
 	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/*.java
@@ -60,3 +67,4 @@ test :
 
 clean :
 	rm -Rf classes/
+	rm -Rf docs/
