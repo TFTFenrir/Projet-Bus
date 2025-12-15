@@ -36,6 +36,8 @@ public class ControlCenter implements StationListener{
     public static int REDIS_COUNT = 2;
     /** Number of Vehicle to create, start at 0 and calculated after the creation of all stations */
     public static int NB_VEHICLE;
+    /** Represent the first time the ControlCenter Use the distribution */
+    public static boolean FIRST_TIME;
 
     /**
      * Build a ControlCenter object with the given number of stations
@@ -43,8 +45,10 @@ public class ControlCenter implements StationListener{
      */
     private ControlCenter(int nbStations) {
         ControlCenter.NB_VEHICLE = 0;
+        ControlCenter.FIRST_TIME = true;
         FactoryLoader.loadFactories();
         this.createStation(nbStations);
+        ControlCenter.FIRST_TIME = false;
     }
 
     /**

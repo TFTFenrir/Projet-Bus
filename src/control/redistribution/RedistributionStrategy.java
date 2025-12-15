@@ -45,13 +45,13 @@ public abstract class RedistributionStrategy {
                 }
             }
         }
-        if (count < ControlCenter.NB_VEHICLE) {
-            List<VehicleFactory> factories = FactoryRegistry.getVehicleFactories();
-            Random random = new Random();
-            VehicleFactory factory;
-            VehicleBuilder builder = new VehicleBuilder();
-            for (int i = 0; i < (ControlCenter.NB_VEHICLE - count); i++) {
-                if (random.nextInt(6) == 5) {
+        if (ControlCenter.FIRST_TIME) {
+            if (count < ControlCenter.NB_VEHICLE) {
+                List<VehicleFactory> factories = FactoryRegistry.getVehicleFactories();
+                Random random = new Random();
+                VehicleFactory factory;
+                VehicleBuilder builder = new VehicleBuilder();
+                for (int i = 0; i < (ControlCenter.NB_VEHICLE - count); i++) {
                     factory = factories.get(random.nextInt(factories.size()));
                     builder.setBaseVehicle(factory.createVehicle());
                     vehicles.add(builder.buildRandom());

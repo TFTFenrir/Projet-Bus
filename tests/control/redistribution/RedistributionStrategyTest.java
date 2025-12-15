@@ -47,9 +47,9 @@ public abstract class RedistributionStrategyTest {
         this.stations.add(last);
     }
 
-    /**
+
     @Test
-    public void numberOfOccupiedSpotsIsTheSameBeforeAndAfterRedistribution() {
+    public void numberOfOccupiedSpotsWithAvailableVehicleIsTheSameBeforeAndAfterRedistribution() {
         int numberOfOcSpotsBefore = 0;
         int numberOfOcSpotsAfter = 0;
         for (Station station : this.stations) {
@@ -65,7 +65,7 @@ public abstract class RedistributionStrategyTest {
         }
         assertEquals(numberOfOcSpotsBefore,numberOfOcSpotsAfter);
     }
-    */
+
 
     /**@Test
     public void numberOfOccupiedSpotsIsEqualToNBVEHICLEafterRedistribution() {
