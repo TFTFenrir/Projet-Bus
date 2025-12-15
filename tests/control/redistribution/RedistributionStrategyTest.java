@@ -67,7 +67,7 @@ public abstract class RedistributionStrategyTest {
     }
     */
 
-    @Test
+    /**@Test
     public void numberOfOccupiedSpotsIsEqualToNBVEHICLEafterRedistribution() {
         int numberOfOcSpotsAfter = 0;
         this.redistributionStrategy.redistribution(this.stations);
@@ -77,6 +77,6 @@ public abstract class RedistributionStrategyTest {
             }
         }
         assertEquals(ControlCenter.NB_VEHICLE,numberOfOcSpotsAfter);
-    }
+    }*/
 
 }

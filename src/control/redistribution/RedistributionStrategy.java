@@ -30,27 +30,32 @@ public abstract class RedistributionStrategy {
      */
     protected List<Vehicle> getVehiclesList(List<Station> stations) {
         List<Vehicle> vehicles = new ArrayList<>();
+        int count = 0;
         for (Station station : stations) {
             for (Spot spot : station.getSpots()) {
                 try {
-                    if (!spot.isFree() && (spot.getVehicle().getState() instanceof AvailableVehicle)) {
-                        vehicles.add(spot.remove());
+                    if (!spot.isFree()) {
+                        if (spot.getVehicle().getState() instanceof AvailableVehicle) {
+                            vehicles.add(spot.remove());
+                        }
+                        count++;
                     }
                 } catch (FreeSpotException e) {
                     System.err.println("Error while getting the vehicles list !");
                 }
             }
         }
-        if (vehicles.size() < ControlCenter.NB_VEHICLE) {
-            int size = vehicles.size();
+        if (count < ControlCenter.NB_VEHICLE) {
             List<VehicleFactory> factories = FactoryRegistry.getVehicleFactories();
             Random random = new Random();
             VehicleFactory factory;
             VehicleBuilder builder = new VehicleBuilder();
-            for (int i = 0; i < (ControlCenter.NB_VEHICLE - size); i++) {
-                factory = factories.get(random.nextInt(factories.size()));
-                builder.setBaseVehicle(factory.createVehicle());
-                vehicles.add(builder.buildRandom());
+            for (int i = 0; i < (ControlCenter.NB_VEHICLE - count); i++) {
+                if (random.nextInt(6) == 5) {
+                    factory = factories.get(random.nextInt(factories.size()));
+                    builder.setBaseVehicle(factory.createVehicle());
+                    vehicles.add(builder.buildRandom());
+                }
             }
         }
         return vehicles;
