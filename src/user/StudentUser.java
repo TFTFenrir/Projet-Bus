@@ -21,4 +21,13 @@ public class StudentUser extends User{
         this.money = STUDENTUSER_BASEMONEY;
         this.reduction = STUDENTUSER_REDUCTION;
     }
+
+    /**
+     * Give a String representation of a User object
+     * @return a string representation
+     */
+    @Override
+    public String toString() {
+        return this.name + "(Student User)";
+    }
 }

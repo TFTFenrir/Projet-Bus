@@ -8,7 +8,10 @@ import exception.NotEnoughMoneyException;
  * Represents a user who can rent vehicles and has a certain amount of money.
  */
 public class User {
-    
+
+    /** Base Money for a Standard User */
+    public static int USER_BASEMONEY = 400;
+
     /** The amount of money currently owned by the user.*/
     protected double money;
 
@@ -28,7 +31,7 @@ public class User {
      * @param name the name of the user
      */
     public User(String name) {
-        this.money = 0;
+        this.money = User.USER_BASEMONEY;
         this.nbRented = 0;
         this.reduction = 0;
         this.name = name;
@@ -99,5 +102,13 @@ public class User {
         } else {
             throw new NotEnoughMoneyException(this.name + " doesn't have enough money to rent this vehicle !");
         }
+    }
+
+    /**
+     * Give a String representation of a User object
+     * @return a string representation
+     */
+    public String toString() {
+        return this.name + "(Standard User)";
     }
 }
