@@ -44,6 +44,7 @@ public abstract class RedistributionStrategyTest {
         }
         nbVehicles = nbVehicles /2;
         ControlCenter.NB_VEHICLE = nbVehicles;
+        ControlCenter.FIRST_TIME = false;
         this.stations.add(last);
     }
 
