@@ -48,7 +48,6 @@ public class ControlCenter implements StationListener{
         ControlCenter.FIRST_TIME = true;
         FactoryLoader.loadFactories();
         this.createStation(nbStations);
-        ControlCenter.FIRST_TIME = false;
     }
 
     /**

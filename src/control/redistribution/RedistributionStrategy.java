@@ -57,6 +57,7 @@ public abstract class RedistributionStrategy {
                     vehicles.add(builder.buildRandom());
                 }
             }
+            ControlCenter.FIRST_TIME = false;
         }
         return vehicles;
     }
