@@ -130,7 +130,7 @@ public class ControlCenter implements StationListener{
         Station source = (Station) event.getSource();
         this.trackers.get(source).reset();
         Vehicle vehicle = event.getDepositedVehicle();
-        System.out.println("A Vehicle have been deposited : " + vehicle + " in station " + source);
+        System.out.println("A Vehicle have been deposited : " + vehicle + " in Station[" + source.getId() + "]");
     }
 
     /**
@@ -142,7 +142,7 @@ public class ControlCenter implements StationListener{
         this.trackers.get(source).reset();
         Vehicle vehicle = event.getRentedVehicle();
         User user = event.getUserRent();
-        System.out.println("The user " + user.getName() + " rented the vehicle : " + vehicle);
+        System.out.println("The user " + user.getName() + " rented the vehicle : " + vehicle + " in Station[" + source.getId() + "]");
     }
 
     /**
@@ -152,7 +152,7 @@ public class ControlCenter implements StationListener{
     public void stationFull(StationFullEvent event) {
         Station station = (Station) event.getSource();
         if (this.trackers.get(station).getFull() == ControlCenter.REDIS_COUNT) {
-            System.out.println("Station " + station + " is full since a long period. Starting Redistribution...");
+            System.out.println("Station[ " + station.getId() + "] is full since a long period. Starting Redistribution...");
             this.redistribution();
         } else {
             this.trackers.get(station).incrFull();
@@ -166,7 +166,7 @@ public class ControlCenter implements StationListener{
     public void stationEmpty(StationEmptyEvent event) {
         Station station = (Station) event.getSource();
         if (this.trackers.get(station).getEmpty() == ControlCenter.REDIS_COUNT) {
-            System.out.println("Station " + station + " is empty since a long period. Starting Redistribution...");
+            System.out.println("Station[ " + station.getId() + "] is empty since a long period. Starting Redistribution...");
             this.redistribution();
         } else {
             this.trackers.get(station).incrEmpty();
