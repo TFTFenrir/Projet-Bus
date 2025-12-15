@@ -29,7 +29,9 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
         try {
             while (!vehicles.isEmpty()) {
                 actual = stations.get(random.nextInt(stations.size()));
-                actual.depositVehicle(vehicles.remove(0));
+                if (actual.hasFreeSpot()) {
+                    actual.depositVehicle(vehicles.remove(0));
+                }
             }
         } catch (Exception e) {
             System.err.println("Error while redistributing Vehicles !");
