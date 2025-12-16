@@ -35,6 +35,7 @@ public class LocatedVehicle implements VehicleState {
             vehicle.changeState(new AvailableVehicle());
         } else {
             vehicle.changeState(new BrokenVehicle());
+            System.out.println(vehicle + " is now Broken...");
         }
     }
 

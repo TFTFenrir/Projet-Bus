@@ -12,4 +12,8 @@ public class RedistribMock extends RedistributionStrategy{
     public void redistribution(List<Station> stations) {
         RedistribMock.REDISTRIB_COUNT++;
     }
+
+    public String toString() {
+        return "ReistribMock";
+    }
 }

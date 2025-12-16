@@ -67,4 +67,10 @@ public abstract class RedistributionStrategy {
      * @param stations - the list of stations
      */
     public abstract void redistribution(List<Station> stations);
+
+    /**
+     * Get a string representation for the strategy
+     * @return a String representation
+     */
+    public abstract String toString();
 }

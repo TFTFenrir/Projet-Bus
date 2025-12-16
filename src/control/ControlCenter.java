@@ -152,8 +152,9 @@ public class ControlCenter implements StationListener{
     public void stationFull(StationFullEvent event) {
         Station station = (Station) event.getSource();
         if (this.trackers.get(station).getFull() == ControlCenter.REDIS_COUNT) {
-            System.out.println("Station[ " + station.getId() + "] is full since a long period. Starting Redistribution...");
+            System.out.println("Station[" + station.getId() + "] is full since a long period. Starting Redistribution...");
             this.redistribution();
+            System.out.println("Redistribution is over !");
         } else {
             this.trackers.get(station).incrFull();
         }
@@ -166,8 +167,9 @@ public class ControlCenter implements StationListener{
     public void stationEmpty(StationEmptyEvent event) {
         Station station = (Station) event.getSource();
         if (this.trackers.get(station).getEmpty() == ControlCenter.REDIS_COUNT) {
-            System.out.println("Station[ " + station.getId() + "] is empty since a long period. Starting Redistribution...");
+            System.out.println("Station[" + station.getId() + "] is empty since a long period. Starting Redistribution...");
             this.redistribution();
+            System.out.println("Redistribution is over !");
         } else {
             this.trackers.get(station).incrEmpty();
         }

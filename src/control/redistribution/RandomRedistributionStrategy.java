@@ -25,6 +25,7 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
      */
     @Override
     public void redistribution(List<Station> stations) {
+        System.out.println("--- Starting Redistribution ---");
         List<Vehicle> vehicles = this.getVehiclesList(stations);
         Random random = new Random();
         Station actual;
@@ -36,6 +37,7 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
                     for (Spot spot : actual.getSpots()) {
                         if (spot.isFree()) {
                             spot.add(vehicle);
+                            System.out.println("<" + this + "> -- " + vehicle + " has been placed in Station[" + actual.getId() + "] !");
                             break;
                         }
                     }
@@ -44,5 +46,14 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
         } catch (Exception e) {
             System.err.println("Error while redistributing Vehicles !");
         }
+        System.out.println("--- End of Redistribution ---");
+    }
+
+    /**
+     * Get a string representation for the strategy
+     * @return a String representation
+     */
+    public String toString(){
+        return "RandomRedistribution";
     }
 }
