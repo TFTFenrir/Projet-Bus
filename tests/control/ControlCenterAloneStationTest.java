@@ -9,6 +9,7 @@ import station.Station;
 import station.Spot;
 import vehicle.Bike;
 import vehicle.Vehicle;
+import vehicle.state.LocatedVehicle;
 import vehicle.state.StolenVehicle;
 
 public class ControlCenterAloneStationTest {
@@ -26,6 +27,7 @@ public class ControlCenterAloneStationTest {
     @Test
     public void vehicleIsStolenAfterTwoAloneStates() throws Exception {
         Vehicle bike = new Bike();
+        bike.changeState(new LocatedVehicle());
         station.depositVehicle(bike);
         // First time unit: station has 1 vehicle
         station.checkState();

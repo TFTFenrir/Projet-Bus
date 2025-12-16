@@ -36,8 +36,22 @@ public class Spot {
      * Place a vehicle on this spot
      * @param vehicle - the given vehicle
      * @throws TakenSpotException if the spot is already occupied
+     * @throws VehicleStateException if the vehicle cannot be deposited
      */
-    public void park(Vehicle vehicle) throws TakenSpotException {
+    public void park(Vehicle vehicle) throws TakenSpotException, VehicleStateException {
+        if (!isFree()) {
+            throw new TakenSpotException("This spot is already occupied!");
+        }
+        this.vehicle = vehicle;
+        vehicle.deposit();
+    }
+
+    /**
+     * Add the given vehicle on the spot
+     * @param vehicle - the given vehicle
+     * @throws TakenSpotException if the spot is already occupied
+     */
+    public void add(Vehicle vehicle) throws TakenSpotException {
         if (!isFree()) {
             throw new TakenSpotException("This spot is already occupied!");
         }
@@ -73,7 +87,6 @@ public class Spot {
         this.vehicle = null;
         return v;
     }
-
 
     /**
      * Give a string representation of a Spot

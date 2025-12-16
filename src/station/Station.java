@@ -75,9 +75,10 @@ public class Station implements StationSubject{
      * Deposit a vehicle in a free spot
      * @param vehicle - the vehicle we want to deposit
      * @throws FullStationException if the station is already full
-     * @throws TakenSpotException from Spot.isFree()
+     * @throws TakenSpotException from Spot.park()
+     * @throws VehicleStateException from Spot.park()
      */
-    public void depositVehicle(Vehicle vehicle) throws FullStationException,TakenSpotException {
+    public void depositVehicle(Vehicle vehicle) throws FullStationException,TakenSpotException, VehicleStateException {
         if (!this.hasFreeSpot()) {
             throw new FullStationException("This station is already full");
         }

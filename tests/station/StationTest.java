@@ -10,6 +10,7 @@ import control.ControlCenter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import vehicle.Vehicle;
+import vehicle.state.LocatedVehicle;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,10 +23,11 @@ public class StationTest {
     public void init() {
         this.station = new Station("La Station Test",1);
         this.vTest = new Bike();
+        this.vTest.changeState(new LocatedVehicle());
     }
 
     @Test
-    public void depositIsCorrectIfStationNotFull() throws FullStationException, TakenSpotException{
+    public void depositIsCorrectIfStationNotFull() throws FullStationException, TakenSpotException, VehicleStateException{
         assertTrue(this.station.hasFreeSpot());
         this.station.depositVehicle(this.vTest);
         assertFalse(this.station.hasFreeSpot());
@@ -33,10 +35,10 @@ public class StationTest {
     }
 
     @Test
-    public void depositThrowExceptionIfStationFull()  throws TakenSpotException{
+    public void depositThrowExceptionIfStationFull()  throws TakenSpotException {
         try {
             this.station.depositVehicle(this.vTest);
-        } catch (FullStationException e) {
+        } catch (Exception e) {
             fail();
         }
         assertFalse(this.station.hasFreeSpot());

@@ -2,6 +2,7 @@ package control.redistribution;
 
 import java.util.List;
 import exception.TakenSpotException;
+import station.Spot;
 import station.Station;
 import vehicle.Vehicle; 
 /**
@@ -29,7 +30,12 @@ public class RoundRobinRedistributionStrategy extends RedistributionStrategy {
                 Station actual = stations.get(index);
                 if (actual.hasFreeSpot()) {
                     Vehicle vehicle = vehicles.remove(0);
-                    actual.depositVehicle(vehicle);
+                    for (Spot spot : actual.getSpots()) {
+                        if (spot.isFree()) {
+                            spot.add(vehicle);
+                            break;
+                        }
+                    }
                 }
                 index = (index == stations.size() - 1)?0:index+1;
             }

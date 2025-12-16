@@ -1,5 +1,7 @@
 package control.redistribution;
 import java.util.List;
+
+import station.Spot;
 import station.Station;
 import java.util.Random;
 import vehicle.Vehicle;
@@ -30,7 +32,13 @@ public class RandomRedistributionStrategy extends RedistributionStrategy {
             while (!vehicles.isEmpty()) {
                 actual = stations.get(random.nextInt(stations.size()));
                 if (actual.hasFreeSpot()) {
-                    actual.depositVehicle(vehicles.remove(0));
+                    Vehicle vehicle = vehicles.remove(0);
+                    for (Spot spot : actual.getSpots()) {
+                        if (spot.isFree()) {
+                            spot.add(vehicle);
+                            break;
+                        }
+                    }
                 }
             }
         } catch (Exception e) {
