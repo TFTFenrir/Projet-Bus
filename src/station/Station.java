@@ -211,19 +211,6 @@ public class Station implements StationSubject{
     }
 
     /**
-     * Fire a StationAloneEvent when the station contains exactly one vehicle
-     */
-    private void fireStationAlone() {
-        ArrayList<StationListener> sl = new ArrayList<>(this.listeners);
-        if (sl.size() == 0) {
-            return;
-        }
-        StationAloneEvent event = new StationAloneEvent(this);
-        for (StationListener listener : sl) {
-            listener.stationAlone(event);
-        }
-    }
-    /**
      * Check the current state of the station and fire the corresponding events
      * depending on the number of occupied spots.
      */
@@ -234,9 +221,6 @@ public class Station implements StationSubject{
         }
         if (occupied == spots.size()) {
             this.fireStationFull();
-        }
-        if (occupied == 1) {
-            this.fireStationAlone();
         }
     }
 

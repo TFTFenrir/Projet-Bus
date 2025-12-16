@@ -13,7 +13,7 @@ import java.util.Random;
  * The thief inspects stations, and if a station has exactly one vehicle,
  * it has a chance to steal it. Stolen vehicles are removed from their spot.
  */
-public class Thief {
+public class Thief implements Operator {
 
     private ControlCenter controlCenter;
     private Random random;

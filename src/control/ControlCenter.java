@@ -13,7 +13,6 @@ import station.Station;
 import station.listener.StationListener;
 import station.event.*;
 import station.StationTracker;
-import control.operator.Voleur;
 import control.redistribution.RedistributionStrategy;
 import user.User;
 
@@ -175,28 +174,5 @@ public class ControlCenter implements StationListener{
         }
     }
 
-    /**
-     * Act when a station contains a single vehicle for a long period of time.
-     * After a given number of time units, a thief is sent to steal the vehicle.
-     * @param event the StationAloneEvent
-     */
-    public void stationAlone(StationAloneEvent event) {
-        Station station = (Station) event.getSource();
-        StationTracker tracker = this.trackers.get(station);
-        if (tracker.getAlone() == ControlCenter.REDIS_COUNT) {
-            Voleur voleur = new Voleur();
-            for (Spot spot : station.getSpots()) {
-                if (!spot.isFree()) {
-                    spot.getVehicle().accept(voleur);
-                    try{ spot.remove();} catch (Exception e) {};
-                    break;
-                }
-            }
-            tracker.resetAlone();
-        } else {
-            tracker.incrAlone();
-        }
-
-    }
 }
    

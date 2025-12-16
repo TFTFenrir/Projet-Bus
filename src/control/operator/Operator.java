@@ -9,8 +9,7 @@ import vehicle.Vehicle;
 public interface Operator {
 
     /**
-     * Visit the given vehicle and perform an operation on it.
-     * @param vehicle - the vehicle to visit
+     * Made his action on his ControlCenter
      */
-    void visit(Vehicle vehicle);
+    void act();
 }

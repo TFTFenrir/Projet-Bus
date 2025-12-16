@@ -10,6 +10,7 @@ import control.ControlCenter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import vehicle.Vehicle;
+import vehicle.state.AvailableVehicle;
 import vehicle.state.LocatedVehicle;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -48,6 +49,7 @@ public class StationTest {
     @Test
     public void rentIsCorrectIfStationNotEmpty() throws EmptyStationException, FullStationException, VehicleStateException, TakenSpotException, FreeSpotException{
         this.station.depositVehicle(this.vTest);
+        this.vTest.changeState(new AvailableVehicle());
         assertTrue(this.station.hasOccupiedSpot());
         assertTrue(!this.station.getSpots().getFirst().isFree());
         this.station.rentVehicle(new User("All Might"));

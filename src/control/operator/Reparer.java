@@ -14,7 +14,7 @@ import java.util.List;
  * The repairer collects broken vehicles,
  * repairs them, and puts them back in their station.
  */
-public class Reparer {
+public class Reparer implements Operator{
 
     private ControlCenter controlCenter;
     private List<Vehicle> vehiclesToRepair;

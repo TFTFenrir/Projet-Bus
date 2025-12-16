@@ -30,10 +30,4 @@ public interface StationListener extends EventListener {
      */
     public void stationEmpty(StationEmptyEvent event);
 
-    /**
-     * Called when a station contains exactly one vehicle
-     * @param event the station alone event
-     */
-    void stationAlone(StationAloneEvent event);
-
 }

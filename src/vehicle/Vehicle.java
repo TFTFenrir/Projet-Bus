@@ -139,14 +139,6 @@ public abstract class Vehicle {
     }
 
     /**
-     * Accept a visitor operator to perform an action on this vehicle.
-     * @param operator the visitor
-     */
-    public void accept(Operator operator) {
-        operator.visit(this);
-    }
-
-    /**
      * Give a string representation of a vehicle
      * @return a String representation
      */
