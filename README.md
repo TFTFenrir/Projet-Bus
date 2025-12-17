@@ -184,45 +184,32 @@ La méthode *redistribution()* du ControlCenter reléguera donc son travail à l
 Différents opérateurs peuvent agir sur les véhicules, sans que le ControlCenter ait à réguler leur comportement. Nous avons donc utilisé le design pattern **Visitor** pour que tous les opérateurs implémentent l'interface **Operator** qui a une méthode principale : *act()*.
 Cette méthode leur permet de visiter le ControlCenter et d'agir en conséquence.
 
+#### OCP friendly ?
+Encore une fois, nous avons fait en sorte que notre code reste ouvert aux extensions et fermés aux modifications. 
+
+Si on souhaitait rajouter une nouvelle stratégie de redistribution, il nous suffirait de créer la classe correspondante, de la faire hériter de **RedistributionStrategy** et de définir sa méthode *redistribution()*, tout le reste du code n'aurait pas à être modifié.
+
+Même chose si on souhaitait un nouveau type d'opérateur, on crée sa classe qui implémente **Operator** et on définit sa méthode *act()*.
+
 ->**TODO : Ajouter l'UML du ControlCenter et du reste**<-
 
-**TODO :finir les explications**
+### Les Factory
+Comme nous l'avons dit précédemment, nous avons utilisé à de nombreuses reprises le pattern design **Factory Method**. Pour permettre au programme principal d'utiliser toutes ces factory sans avoir à le modifier si l'on en ajoute une, nous avons mis en place un registre ainsi qu'un loader.
+**FactoryRegistry** est la classe représentant le registre de toutes les Factory, il est utilisé par la classe mère **RedistributionStrategy** pour créer des véhicules au début de la simulation et par le programme principal **Simulation** pour créer des User. Mais les différentes Factory sont enregistrées dans le registre seulement lorsqu'elles sont chargées.
+C'est le travail de la classe **FactoryLoader** qui charge les différentes classes de Factory et qui n'est utilisé qu'à la création du ControlCenter.
 
+La dernière classe de ce paquetage est le **VehicleBuilder** qui utilise le design pattern **Builder** pour décorer de manière aléatoire des véhicules avec des accéssoires.
 
+#### OCP friendly ?
+Nous avons déja évoqué le fait que les Factory rendaient notre code OCP friendly. Cela est renforcé par le fait que l'ajout d'une Factory ne necéssitera que l'ajout d'une ligne dans le **FactoryLoader** (qui fait partie du programme principal et dont la modification ne va pas à l'encontre du principe OCP).
 
+->**TODO : Ajouter l'UML des Factory**<-
 
+### Les Exceptions 
+Nous avons mis en place un grand nombre d'exceptions qui sont déclenchées dans diverses situations. Elles ont toutes été placées dans le paquetage *exception* et héritent de la classe **Exception**.
 
+### Simulation
+La classe **Simulation** représente la face la plus importante du programme principal, elle initialise la simulation, exécute ses différentes itérations et la clotûre.
+Nous avons décidé de mettre en place un minimum et un maximum d'itération ayant lieu durant une itération. Le nombre d'actions durant une itération est donc choisi aléatoirement entre ce minimum et ce maximum.
+Nous avons également choisi de rendre cette simulation interactive, ce qui permettra à l'utilisateur de connaitre les statuts des stations et utilisateurs aprés chaque itération.
 
-
-
-
-
-
-# Cahier des charges 
-
-## Semaine 1 
-* Modélisation du diagramme UML (sur starUML) et réflexion pour respecter le principe O.C.P 
-* Organisation du dépôt
-![diagrammeUML](UML/UMLv1.png)
-
-## Semaine 2 
-Modification du précédent UML et début d'écriture du code
-
-## Semaine 3 
-* Finalisation des UML de **Vehicle** et **VehicleState** :
-![UML Vehicle](UML/VehicleUML.png "UML Vehicle")
-![UML VehicleState](UML/VehicleStateUML.png "UML VehicleState")
-* Ecriture des methodes de tests afin de s'assurer du bon fonctionnement des méthodes liées aux classes **Vehicle** et **VehicleState**
-* Ecriture des Exceptions nécéssaires à ces tests 
-* Ecriture des methodes principales des classes **Vehicle** et **VehicleState** 
-* Vérification que les tests écrits précédemments sont corrects (Test -> **OK**)
-* Début d'écriture des classes **Spot** et **ControlCenter**
-
-
-
-# Explication des différentes implémentations
-
-## Vehicle
-Nous avons implémenter les Véhicules avec une classe mère abstraite qui défini la grande partie des méthodes nécéssaires. Hériteront ensuite de cette classe les différentes véhicules comme les vélos ou autre.
-Nous avons modélisé les accessoires comme les paniers, les lampes excetera comme des Decorateurs de la classe Vehicle. 
-Pour définir si le vehicule est libre, loué ou autre, nous avons modélisé des états qui répondront aux méthodes importantes de la classe Vehicle de manière différente. Un vehicule aura donc un attribut **state**
