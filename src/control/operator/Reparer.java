@@ -6,18 +6,21 @@ import station.Spot;
 import vehicle.Vehicle;
 import vehicle.state.BrokenVehicle;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Class representing a repair operator.
  * The repairer collects broken vehicles,
- * repairs them, and puts them back in their station.
+ * then repairs them and puts them back in their original spot.
  */
-public class Reparer implements Operator{
+public class Reparer implements Operator {
 
+    /** Control center used to inspect stations */
     private ControlCenter controlCenter;
-    private List<Vehicle> vehiclesToRepair;
+
+    /** Vehicles to repair with their original spot */
+    private Map<Vehicle, Spot> vehiclesToRepair;
 
     /**
      * Build a repairer linked to the control center
@@ -25,34 +28,38 @@ public class Reparer implements Operator{
      */
     public Reparer(ControlCenter controlCenter) {
         this.controlCenter = controlCenter;
-        this.vehiclesToRepair = new ArrayList<>();
+        this.vehiclesToRepair = new HashMap<>();
     }
 
     /**
-     * Inspect all stations and repair broken vehicles.
+     * Inspect all stations and collect broken vehicles.
+     * Vehicles are removed from their spot and stored for later repair.
      */
     public void act() {
         for (Station station : controlCenter.getStations()) {
             for (Spot spot : station.getSpots()) {
                 if (!spot.isFree() && spot.getVehicle().getState() instanceof BrokenVehicle) {
-                    repairVehicle(station, spot);
+                    try {
+                        Vehicle v = spot.remove();
+                        vehiclesToRepair.put(v, spot);
+                    } catch (Exception ignored) {}
                 }
             }
         }
     }
 
     /**
-     * Repair a broken vehicle from a spot and put it back
-     * @param station the station
-     * @param spot the spot containing the broken vehicle
+     * Repair all collected vehicles and put them back in their original spot.
      */
-    private void repairVehicle(Station station, Spot spot) {
-        try {
-            Vehicle v = spot.remove();
-            vehiclesToRepair.add(v);
-            v.repair();
-            spot.park(v);
-            vehiclesToRepair.remove(v);
-        } catch (Exception ignored) {}
+    public void repair() {
+        for (Map.Entry<Vehicle, Spot> entry : vehiclesToRepair.entrySet()) {
+            try {
+                Vehicle vehicle = entry.getKey();
+                Spot spot = entry.getValue();
+                vehicle.repair();
+                spot.park(vehicle);
+            } catch (Exception ignored) {}
+        }
+        vehiclesToRepair.clear();
     }
 }

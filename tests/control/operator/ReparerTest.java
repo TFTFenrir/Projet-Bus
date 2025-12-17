@@ -1,35 +1,52 @@
 package control.operator;
 
-import org.junit.jupiter.api.Test;
-import station.Spot;
-import station.Station;
+import static org.junit.jupiter.api.Assertions.*;
+
 import control.ControlCenter;
+import station.Station;
+import station.Spot;
 import vehicle.Bike;
 import vehicle.Vehicle;
 import vehicle.state.BrokenVehicle;
+import vehicle.state.AvailableVehicle;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class ReparerTest {
 
-    @Test
-    public void repairerRepairsBrokenVehicle() throws Exception {
-        ControlCenter cc = ControlCenter.getInstance(1);
-        Station station = cc.getStations().get(0);
+    private ControlCenter controlCenter;
+    private Reparer reparer;
+    private Station station;
+    private Spot spot;
+    private Vehicle bike;
 
-        Vehicle bike = new Bike();
+    @BeforeEach
+    public void setup() throws Exception {
+        ControlCenter.reset();
+        controlCenter = ControlCenter.getInstance(1);
+        reparer = new Reparer(controlCenter);
+        station = controlCenter.getStations().get(0);
+        spot = station.getSpots().get(0);
+        bike = new Bike();
         bike.changeState(new BrokenVehicle());
-        station.depositVehicle(bike);
+        spot.park(bike);
+    }
 
-        Reparer reparer = new Reparer(cc);
+    @Test
+    public void actCollectsBrokenVehicle() {
         reparer.act();
+        assertTrue(spot.isFree(), "Spot should be empty after collection");
+    }
 
-        // Vehicle is back in the station
-        Spot spot = station.getSpots().stream().filter(s -> !s.isFree()).findFirst().orElse(null);
-        assertNotNull(spot);
-
-        // Vehicle is repaired
-        assertFalse(spot.isFree());
-        assertFalse(spot.getVehicle().getState() instanceof BrokenVehicle);
+    @Test
+    public void repairRepairsAndPutBackVehicle() {
+        reparer.act();
+        reparer.repair();
+        assertFalse(spot.isFree(), "Spot should contain the vehicle again");
+        assertTrue(
+            spot.getVehicle().getState() instanceof AvailableVehicle,
+            "Vehicle should be repaired"
+        );
     }
 }

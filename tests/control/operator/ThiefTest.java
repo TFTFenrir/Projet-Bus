@@ -24,14 +24,11 @@ public class ThiefTest {
         Vehicle bike = new Bike();
         bike.changeState(new AvailableVehicle());
         station.depositVehicle(bike);
-
         // Mock Random
         Random mockRandom = mock(Random.class);
         when(mockRandom.nextInt(3)).thenReturn(0); // always trigger theft
-
         Thief thief = new Thief(cc, mockRandom);
         thief.act();
-
         assertTrue(bike.getState() instanceof StolenVehicle);
         assertTrue(station.getSpots().stream().allMatch(Spot::isFree));
     }

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 import vehicle.Bike;
 import vehicle.Vehicle;
+import vehicle.accessory.*;
 
 public abstract class AccessoryFactoryTest {
     protected AccessoryFactory factory;
