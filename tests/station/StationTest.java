@@ -32,7 +32,7 @@ public class StationTest {
         assertTrue(this.station.hasFreeSpot());
         this.station.depositVehicle(this.vTest);
         assertFalse(this.station.hasFreeSpot());
-        assertEquals(this.vTest, this.station.getSpots().getFirst().getVehicle());
+        assertEquals(this.vTest, this.station.getSpots().get(0).getVehicle());
     }
 
     @Test
@@ -51,7 +51,7 @@ public class StationTest {
         this.station.depositVehicle(this.vTest);
         this.vTest.changeState(new AvailableVehicle());
         assertTrue(this.station.hasOccupiedSpot());
-        assertTrue(!this.station.getSpots().getFirst().isFree());
+        assertTrue(!this.station.getSpots().get(0).isFree());
         this.station.rentVehicle(new User("All Might"));
         assertFalse(this.station.hasOccupiedSpot());
     }
@@ -68,7 +68,7 @@ public class StationTest {
         assertTrue(this.station.getListeners().isEmpty());
         this.station.addListener(cc);
         assertFalse(this.station.getListeners().isEmpty());
-        assertEquals(this.station.getListeners().getFirst(), cc);
+        assertEquals(this.station.getListeners().get(0), cc);
         ControlCenter.reset();
     }
 

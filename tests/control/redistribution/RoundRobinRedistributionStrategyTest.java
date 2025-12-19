@@ -20,7 +20,7 @@ public class RoundRobinRedistributionStrategyTest extends RedistributionStrategy
     public void redistributionIsBalanced() {
         this.redistributionStrategy.redistribution(this.stations);
         int equilibre = 0;
-        for (Spot spot : this.stations.getFirst().getSpots()) {
+        for (Spot spot : this.stations.get(0).getSpots()) {
             equilibre+=(!spot.isFree() && spot.getVehicle().getState() instanceof AvailableVehicle)?1:0;
         };
         boolean areBalanced = true;
