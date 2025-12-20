@@ -1,9 +1,10 @@
 package control.operator;
 
+import control.ControlCenter;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import station.Spot;
 import station.Station;
-import control.ControlCenter;
 import vehicle.Bike;
 import vehicle.Vehicle;
 import vehicle.state.AvailableVehicle;
@@ -16,17 +17,24 @@ import static org.mockito.Mockito.*;
 
 public class ThiefTest {
 
-    @Test
-    public void thiefStealsVehicleWhenRandomIsZero() throws Exception {
-        ControlCenter cc = ControlCenter.getInstance(1);
-        Station station = cc.getStations().get(0);
+    private ControlCenter cc;
+    private Station station;
+    private Vehicle bike;
+    private Random mockRandom;
 
-        Vehicle bike = new Bike();
+    @BeforeEach
+    public void setUp() throws Exception {
+        cc = ControlCenter.getInstance(1);
+        station = cc.getStations().get(0);
+        bike = new Bike();
         bike.changeState(new AvailableVehicle());
         station.depositVehicle(bike);
-        // Mock Random
-        Random mockRandom = mock(Random.class);
-        when(mockRandom.nextInt(3)).thenReturn(0); // always trigger theft
+        mockRandom = mock(Random.class);
+    }
+
+    @Test
+    public void thiefStealsVehicleWhenRandomIsZero() {
+        when(mockRandom.nextInt(3)).thenReturn(0);
         Thief thief = new Thief(cc, mockRandom);
         thief.act();
         assertTrue(bike.getState() instanceof StolenVehicle);
@@ -34,20 +42,10 @@ public class ThiefTest {
     }
 
     @Test
-    public void thiefDoesNotStealVehicleWhenRandomIsNotZero() throws Exception {
-        ControlCenter cc = ControlCenter.getInstance(1);
-        Station station = cc.getStations().get(0);
-
-        Vehicle bike = new Bike();
-        bike.changeState(new AvailableVehicle());
-        station.depositVehicle(bike);
-
-        Random mockRandom = mock(Random.class);
-        when(mockRandom.nextInt(3)).thenReturn(1); // theft will not occur
-
+    public void thiefDoesNotStealVehicleWhenRandomIsNotZero() {
+        when(mockRandom.nextInt(3)).thenReturn(1);
         Thief thief = new Thief(cc, mockRandom);
         thief.act();
-
         assertTrue(bike.getState() instanceof AvailableVehicle);
         assertFalse(station.getSpots().stream().allMatch(Spot::isFree));
     }
