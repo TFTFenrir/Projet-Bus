@@ -24,7 +24,8 @@ public class Simulation {
             "Guillaume", "Ismael", "All Might", "Steve", "Dean",
             "Rick", "Walter", "Edward", "Cole", "Kai",
             "Jay", "Zane", "Julius", "Danny", "Alex Louis Armstrong",
-            "Roy Mustang", "Van Hohenheim",
+            "Roy Mustang", "Van Hohenheim", "Barry", "Oliver", "Tony",
+            "Jerry", "Hopper"
 
     };
     /** Set for already used names */
@@ -46,17 +47,21 @@ public class Simulation {
     private ControlCenter cc;
     /** The operators list **/
     private List<Operator> operators;
+    /** The interactive option */
+    private boolean interactive;
 
     /**
      * Build a Simulation object with the given endTime, nbStations and nbUsers
      * @param endTime - the given endTime
      * @param nbStations - the number of stations in the Simulation
      * @param nbUsers - the number of Users in the Simulation
+     * @param interactive - the interactive option
      */
-    public Simulation(int endTime,int nbStations, int nbUsers) {
+    public Simulation(int endTime,int nbStations, int nbUsers, boolean interactive) {
         this.endTime = endTime;
         this.nbStations = nbStations;
         this.nbUsers = nbUsers;
+        this.interactive = interactive;
         this.renting = new HashMap<>();
     }
 
@@ -185,19 +190,21 @@ public class Simulation {
         }
         boolean next = false;
         String input;
-        while (!next) {
-            System.out.println("Choose an option : [S] Stations Status, [U] Users Status, [Anything else] Continue :");
-            input = Input.readString().toUpperCase();
-            switch (input) {
-                case "S":
-                    this.showStations();
-                    continue;
-                case "U":
-                    this.showUsers();
-                    continue;
-                default:
-                    next = true;
+        if (interactive) {
+            while (!next) {
+                System.out.println("Choose an option : [S] Stations Status, [U] Users Status, [Anything else] Continue :");
+                input = Input.readString().toUpperCase();
+                switch (input) {
+                    case "S":
+                        this.showStations();
+                        continue;
+                    case "U":
+                        this.showUsers();
+                        continue;
+                    default:
+                        next = true;
             }
+        }
         }
     }
 

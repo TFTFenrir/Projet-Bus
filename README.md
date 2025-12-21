@@ -16,7 +16,7 @@ Pour limiter le nombre de commandes, un Makefile a été mis en place. Les diff�
 ### Compilation
 Afin de compiler l'ensemble des fichiers source de ce projet, vous devrez utiliser la commande suivante :
 ```bash
-make vehicle
+make all
 ```
 Tous les fichiers classes résultants de cette commande se trouveront dans le répertoire **coo-projet/classes/** que vous pourrez nettoyer en utilisant la commande :
 ```bash
@@ -44,17 +44,19 @@ make test
 Aprés avoir compilé l'ensemble du code (sans erreurs bien sûr) vous pourrez exécuter le-dît code.
 L'exécution du code utilisera, elle aussi, le Makefile, avec la commande :
 ```bash
-make run ARGS='NB_ITE NB_STATION NB_USER'
+make run ARGS='NB_ITE NB_STATION NB_USER OPTION'
 ```
 Ici, les valeurs de **NB_ITE**, **NB_STATION** et **NB_USER** sont laissées à votre libre choix, mais doivent tout de même être comprise dans des intervalles définis.
+La valeur **OPTION** est, comme son nom l'indique, optionnelle et permet de décider si la simulation sera interactive où non. Si vous souhaitez qu'elle le soit, indiquez l'option **-i** lors de l'execution, sinon ne donnez rien.
 Pour connaître ces intervalles, vous pouvez lancer la commande sans arguments ce qui affichera le message suivant :
 ```bash
-Usage : java -classpath classes Main {NB_ITERATION} {NB_STATIONS} {NB_USER}
-Or : make run ARGS='{NB_ITERATION} {NB_STATIONS} {NB_USER}'
+Usage : java -classpath classes Main {NB_ITERATION} {NB_STATIONS} {NB_USER} {OPTION}
+Or : make run ARGS='{NB_ITERATION} {NB_STATIONS} {NB_USER} {OPTION}'
 where :
-{NB_ITERATION} -> Number of iteration you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
-{NB_STATION} -> Number of Station you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
-{NB_USER} -> Number of User you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
+{NB_ITERATION} -> Number of iteration you want in the Simulation. Must be between 1 and 200
+{NB_STATION} -> Number of Station you want in the Simulation. Must be between 1 and 50
+{NB_USER} -> Number of User you want in the Simulation. Must be between 1 and 22
+{OPTION} "-i" if you want the simulation to be interactive, otherwise nothing.
 ```
 Ce message s'affichera également si vous tentez d'exécuter le code avec des arguments invalides.
 Une fois que vous avez correctement réussi à exécuter le code, la simulation débutera avec les paramètres que vous avez choisis.
@@ -79,12 +81,13 @@ make archive ARGS='NB_ITE NB_STATION NB_USER'
 ```
 Comme pour une exécution normale, le message suivant s'affichera si vos paramètres sont incorrects :
 ```bash 
-Usage : java -classpath classes Main {NB_ITERATION} {NB_STATIONS} {NB_USER}
-Or : make run ARGS='{NB_ITERATION} {NB_STATIONS} {NB_USER}'
+Usage : java -classpath classes Main {NB_ITERATION} {NB_STATIONS} {NB_USER} {OPTION}
+Or : make run ARGS='{NB_ITERATION} {NB_STATIONS} {NB_USER} {OPTION}'
 where :
-{NB_ITERATION} -> Number of iteration you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
-{NB_STATION} -> Number of Station you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
-{NB_USER} -> Number of User you want in the Simulation. Must be between 1 and VALEUR_INDICATIVE
+{NB_ITERATION} -> Number of iteration you want in the Simulation. Must be between 1 and 200
+{NB_STATION} -> Number of Station you want in the Simulation. Must be between 1 and 50
+{NB_USER} -> Number of User you want in the Simulation. Must be between 1 and 22
+{OPTION} "-i" if you want the simulation to be interactive, otherwise nothing.
 ```
 
 ## Elements de conception
