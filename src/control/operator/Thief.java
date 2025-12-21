@@ -1,3 +1,14 @@
+package control.operator;
+
+import control.ControlCenter;
+import station.Station;
+import station.Spot;
+import vehicle.Vehicle;
+import vehicle.state.AvailableVehicle;
+import java.util.Random;
+
+
+
 public class Thief implements Operator {
 
     private ControlCenter controlCenter;

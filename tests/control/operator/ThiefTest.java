@@ -9,12 +9,10 @@ import vehicle.Bike;
 import vehicle.Vehicle;
 import vehicle.state.AvailableVehicle;
 import vehicle.state.StolenVehicle;
-
 import java.util.Random;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-
+ 
 public class ThiefTest {
 
     private ControlCenter cc;
@@ -27,10 +25,11 @@ public class ThiefTest {
         cc = ControlCenter.getInstance(1);
         station = cc.getStations().get(0);
         bike = new Bike();
-        bike.changeState(new AvailableVehicle());
+        bike.changeState(new vehicle.state.LocatedVehicle());
         station.depositVehicle(bike);
         mockRandom = mock(Random.class);
     }
+
 
     @Test
     public void thiefStealsVehicleWhenRandomIsZero() {

@@ -1,15 +1,19 @@
-dest = classes 
-srcp = -sourcepath src 
+dest = classes
+srcp = -sourcepath src
 
-classpath : 
-	export CLASSPATH="src:classes:test:junit-console.jar"
+# ===== Librairies =====
+JUNIT = junit-console.jar
+MOCKITO = mockito-core-5.21.0.jar
+LIB = lib/byte-buddy-1.14.15.jar:lib/byte-buddy-agent-1.14.15.jar:lib/objenesis-3.3.jar
 
+CLASSPATH_TEST = classes:$(JUNIT):$(MOCKITO):$(LIB)
+
+# ===== Documentation =====
 doc :
 	javadoc -sourcepath src -subpackages control exception factory simulation station station.event station.listener user user.factory vehicle vehicle.accessory vehicle.accessory.factory vehicle.factory vehicle.state -d docs
 
-compil : exception accessory state vehicle station user factory control redistribution operator simulation
-
-all : 
+# ===== Compilation =====
+all : exception accessory state vehicle station user factory control redistribution operator simulation
 	javac $(srcp) src/*.java -d $(dest)
 
 exception :
@@ -29,10 +33,10 @@ vehicle :
 factory :
 	javac $(srcp) src/factory/*.java -d $(dest)
 
-station : 
+station :
 	javac $(srcp) src/station/*.java -d $(dest)
 
-user : 
+user :
 	javac $(srcp) src/user/*.java -d $(dest)
 	javac $(srcp) src/user/factory/*.java -d $(dest)
 
@@ -45,32 +49,37 @@ redistribution :
 operator :
 	javac $(srcp) src/control/operator/*.java -d $(dest)
 
-simulation:
+simulation :
 	javac $(srcp) src/simulation/*.java -d $(dest)
 
+# ===== Exécution =====
 run :
 	javac $(srcp) src/Main.java -d $(dest)
 	java -classpath classes Main $(ARGS)
 
-test :
-	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/*.java 
-	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/accessory/factory/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/vehicle/factory/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/station/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/control/redistribution/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/control/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/control/operator/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/user/*.java
-	javac -classpath junit-console.jar:classes -d $(dest) tests/user/factory/*.java
-	java -jar junit-console.jar -classpath tests:classes -scan-classpath 
+# ===== Tests (JUnit + Mockito) =====
+test : all
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/accessory/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/accessory/factory/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/factory/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/station/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/control/redistribution/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/control/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/control/operator/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/user/*.java
+	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/user/factory/*.java
+	java -jar $(JUNIT) -classpath $(CLASSPATH_TEST) -scan-classpath
 
+
+# ===== Archive =====
 archive.jar :
 	jar cvfe jar/archive.jar Main -C classes .
 
 archive :
 	java -jar jar/archive.jar $(ARGS)
 
+# ===== Nettoyage =====
 clean :
 	rm -Rf classes/
 	rm -Rf docs/

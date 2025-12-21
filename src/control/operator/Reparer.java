@@ -6,8 +6,8 @@ import station.Spot;
 import vehicle.Vehicle;
 import vehicle.state.BrokenVehicle;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Class representing a repair operator.
@@ -20,7 +20,7 @@ public class Reparer implements Operator {
     private ControlCenter controlCenter;
 
     /** Vehicles to repair with their original spot */
-    private Map<Vehicle, Spot> vehiclesToRepair;
+    private List<Vehicle> vehiclesToRepair;
 
     /**
      * Build a repairer linked to the control center
@@ -28,7 +28,7 @@ public class Reparer implements Operator {
      */
     public Reparer(ControlCenter controlCenter) {
         this.controlCenter = controlCenter;
-        this.vehiclesToRepair = new HashMap<>();
+        this.vehiclesToRepair = new ArrayList<>();
     }
 
     /**
@@ -40,26 +40,26 @@ public class Reparer implements Operator {
             for (Spot spot : station.getSpots()) {
                 if (!spot.isFree() && spot.getVehicle().getState() instanceof BrokenVehicle) {
                     try {
-                        Vehicle v = spot.remove();
-                        vehiclesToRepair.put(v, spot);
+                        Vehicle v = spot.getVehicle();
+                        vehiclesToRepair.add(v);
                     } catch (Exception ignored) {}
                 }
             }
         }
+        repair();
     }
 
     /**
      * Repair all collected vehicles and put them back in their original spot.
      */
     public void repair() {
-        for (Map.Entry<Vehicle, Spot> entry : vehiclesToRepair.entrySet()) {
-            try {
-                Vehicle vehicle = entry.getKey();
-                Spot spot = entry.getValue();
-                vehicle.repair();
-                spot.park(vehicle);
-            } catch (Exception ignored) {}
-        }
-        vehiclesToRepair.clear();
+        try{
+            if (vehiclesToRepair.isEmpty()) {
+                System.out.println("No vehicles to repair.");
+                return;
+            }
+        vehiclesToRepair.get(0).repair();
+        vehiclesToRepair.remove(0);
+        } catch (Exception ignored) {} 
     }
 }

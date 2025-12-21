@@ -29,21 +29,14 @@ public class ReparerTest {
         station = controlCenter.getStations().get(0);
         spot = station.getSpots().get(0);
         bike = new Bike();
-        bike.changeState(new BrokenVehicle());
+        bike.changeState(new vehicle.state.LocatedVehicle()); 
         spot.park(bike);
-    }
-
-    @Test
-    public void actCollectsBrokenVehicle() {
-        reparer.act();
-        assertTrue(spot.isFree(), "Spot should be empty after collection");
+        bike.changeState(new BrokenVehicle()); 
     }
 
     @Test
     public void repairRepairsAndPutBackVehicle() {
         reparer.act();
-        reparer.repair();
-        assertFalse(spot.isFree(), "Spot should contain the vehicle again");
         assertTrue(
             spot.getVehicle().getState() instanceof AvailableVehicle,
             "Vehicle should be repaired"

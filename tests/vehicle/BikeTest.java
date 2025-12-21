@@ -1,6 +1,6 @@
 package vehicle;
 import org.junit.jupiter.api.*;
-
+import vehicle.Vehicle;
 public class BikeTest extends VehicleTest {
     
     protected Vehicle createVehicle() {
