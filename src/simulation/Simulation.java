@@ -39,6 +39,8 @@ public class Simulation {
     private final int nbStations;
     /** Number of Users in the simulation */
     private final int nbUsers;
+    /** The Reparer in the simulation */
+    private Reparer reparer;
     /** The map with each User associate to the vehicle they're actually renting */
     private Map<User, Vehicle> renting;
     /** Random object */
@@ -88,7 +90,8 @@ public class Simulation {
         // Initialisation of operators
         this.operators = new ArrayList<>();
         this.operators.add(new Thief(this.cc));
-        this.operators.add(new Reparer(this.cc));
+        reparer = new Reparer(this.cc);
+        this.operators.add(reparer);
         // WE CHOOSE HERE TO USE ROUND ROBIN STRATEGY, BUT WE WAN CHANGE IF WE WANT TO
         this.cc.setRedistributionStrategy(new RoundRobinRedistributionStrategy());
         this.cc.redistribution();
@@ -161,6 +164,17 @@ public class Simulation {
     }
 
     /**
+     * Show Vehicle List to be repaired
+     */
+    private void showReparation() {
+        System.out.println("----- Reparations List ----- ");
+        for (Vehicle v : this.reparer.getVehiclesToRepair().keySet()){
+            System.out.println("Time before being repaired : " + v + " -> " + this.reparer.getVehiclesToRepair().get(v));
+        } 
+        System.out.println("-----");
+    } 
+
+    /**
      * Represent a loop of time unity
      */
     private void oneLoop() {
@@ -188,11 +202,11 @@ public class Simulation {
         for (Operator ope : this.operators) {
             ope.act();
         }
-        boolean next = false;
-        String input;
         if (interactive) {
+            boolean next = false;
+            String input;
             while (!next) {
-                System.out.println("Choose an option : [S] Stations Status, [U] Users Status, [Anything else] Continue :");
+                System.out.println("Choose an option : [S] Stations Status, [U] Users Status, [R] Reparations Status, [Anything else] Continue :");
                 input = Input.readString().toUpperCase();
                 switch (input) {
                     case "S":
@@ -201,10 +215,13 @@ public class Simulation {
                     case "U":
                         this.showUsers();
                         continue;
+                    case "R" :
+                        this.showReparation();
+                        continue;
                     default:
                         next = true;
+                }
             }
-        }
         }
     }
 

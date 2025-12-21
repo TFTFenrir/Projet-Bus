@@ -25,7 +25,7 @@ public class Reparer implements Operator {
     private Map<Vehicle,Integer> vehiclesToRepair;
 
     /** Minimum iteration for a Vehicle to be repaired */
-    public final static int MIN_REP = 1;
+    public final static int MIN_REP = 2;
 
     /** Maximum iteration for a Vehicle to be repaired */
     public final static int MAX_REP = 5;
@@ -58,6 +58,9 @@ public class Reparer implements Operator {
                 if (!spot.isFree() && spot.getVehicle().getState() instanceof BrokenVehicle) {
                     try {
                         Vehicle v = spot.getVehicle();
+                        if (vehiclesToRepair.containsKey(v)){
+                            continue;
+                        } 
                         vehiclesToRepair.put(v,random.nextInt(MAX_REP - MIN_REP) + MIN_REP);
                     } catch (Exception ignored) {}
                 }

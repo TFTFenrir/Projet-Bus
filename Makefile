@@ -58,7 +58,7 @@ run :
 	java -classpath classes Main $(ARGS)
 
 # ===== Tests (JUnit + Mockito) =====
-test : all
+test : 
 	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/*.java
 	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/accessory/*.java
 	javac -classpath $(CLASSPATH_TEST) -d $(dest) tests/vehicle/accessory/factory/*.java
