@@ -8,23 +8,39 @@ import vehicle.state.AvailableVehicle;
 import java.util.Random;
 
 
-
+/**
+ * Class for Thief Operator objects
+ */
 public class Thief implements Operator {
 
+    /** The control center the thief operate on*/
     private ControlCenter controlCenter;
+    /** Random object */
     private Random random;
 
-    // Constructeur utilisé en production
+    /**
+     * Build a Thief object with the given ControlCenter
+     * @param controlCenter - the given ControlCenter
+     */
     public Thief(ControlCenter controlCenter) {
         this(controlCenter, new Random());
     }
 
-    // Constructeur utilisé pour les tests (injection du Random)
+    /**
+     * Build a Thief object with a given ControlCenter and a given Random object
+     * ONLY USE FOR TESTS
+     * @param controlCenter - the given ControlCenter
+     * @param random - the given random object
+     */
     public Thief(ControlCenter controlCenter, Random random) {
         this.controlCenter = controlCenter;
         this.random = random;
     }
 
+    /**
+     * Made his action on his ControlCenter
+     * @see Operator#act()
+     */
     public void act() {
         for (Station station : controlCenter.getStations()) {
             long occupied = station.getSpots().stream().filter(s -> !s.isFree()).count();
@@ -41,6 +57,10 @@ public class Thief implements Operator {
         }
     }
 
+    /**
+     * Steal the vehicle on the given spot
+     * @param spot - the given spot
+     */
     private void stealVehicle(Spot spot) {
         try {
             Vehicle v = spot.getVehicle();
