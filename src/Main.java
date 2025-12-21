@@ -20,7 +20,7 @@ public class Main {
 
     public static void main(String[] args) throws Exception{
         if (args.length != 3
-        || Integer.parseInt(args[0]) < 1 || Integer.parseInt(args[0]) > MAX_STATION
+        || Integer.parseInt(args[0]) < 1 || Integer.parseInt(args[0]) > MAX_ITERATION
         || Integer.parseInt(args[1]) < 1 || Integer.parseInt(args[1]) > MAX_STATION
         || Integer.parseInt(args[2]) < 1 || Integer.parseInt(args[2]) > Simulation.BASE_NAME.length) {
             showUsage();
