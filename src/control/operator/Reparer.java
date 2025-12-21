@@ -6,7 +6,9 @@ import station.Spot;
 import vehicle.Vehicle;
 import vehicle.state.BrokenVehicle;
 
-import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.Random;
 import java.util.List;
 
 /**
@@ -20,7 +22,13 @@ public class Reparer implements Operator {
     private ControlCenter controlCenter;
 
     /** Vehicles to repair with their original spot */
-    private List<Vehicle> vehiclesToRepair;
+    private Map<Vehicle,Integer> vehiclesToRepair;
+
+    /** Minimum iteration for a Vehicle to be repaired */
+    public final static int MIN_REP = 1;
+
+    /** Maximum iteration for a Vehicle to be repaired */
+    public final static int MAX_REP = 5;
 
     /**
      * Build a repairer linked to the control center
@@ -28,20 +36,29 @@ public class Reparer implements Operator {
      */
     public Reparer(ControlCenter controlCenter) {
         this.controlCenter = controlCenter;
-        this.vehiclesToRepair = new ArrayList<>();
+        this.vehiclesToRepair = new HashMap<>();
     }
+
+    /**
+     * Get the Map of all Vehicle to Repair
+     * @return the map  
+     */
+    public Map<Vehicle,Integer> getVehiclesToRepair(){
+        return this.vehiclesToRepair;
+    } 
 
     /**
      * Inspect all stations and collect broken vehicles.
      * Vehicles are removed from their spot and stored for later repair.
      */
     public void act() {
+        Random random = new Random();
         for (Station station : controlCenter.getStations()) {
             for (Spot spot : station.getSpots()) {
                 if (!spot.isFree() && spot.getVehicle().getState() instanceof BrokenVehicle) {
                     try {
                         Vehicle v = spot.getVehicle();
-                        vehiclesToRepair.add(v);
+                        vehiclesToRepair.put(v,random.nextInt(MAX_REP - MIN_REP) + MIN_REP);
                     } catch (Exception ignored) {}
                 }
             }
@@ -58,8 +75,15 @@ public class Reparer implements Operator {
                 System.out.println("No vehicles to repair.");
                 return;
             }
-        vehiclesToRepair.get(0).repair();
-        vehiclesToRepair.remove(0);
+            for (Vehicle vehicle : List.copyOf(this.vehiclesToRepair.keySet())){
+                int count = this.vehiclesToRepair.get(vehicle);
+                this.vehiclesToRepair.remove(vehicle);
+                if (count -1 == 0){
+                    vehicle.repair();
+                    continue;
+                } 
+                this.vehiclesToRepair.put(vehicle,count-1);
+            } 
         } catch (Exception ignored) {} 
     }
 }

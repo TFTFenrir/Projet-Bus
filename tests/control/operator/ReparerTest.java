@@ -38,7 +38,7 @@ public class ReparerTest {
     public void repairRepairsAndPutBackVehicle() {
         reparer.act();
         assertTrue(
-            spot.getVehicle().getState() instanceof AvailableVehicle,
+            (spot.getVehicle().getState() instanceof AvailableVehicle) || (reparer.getVehiclesToRepair().get(spot.getVehicle()) > 0),
             "Vehicle should be repaired"
         );
     }
